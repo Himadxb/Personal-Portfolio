@@ -1,71 +1,75 @@
-import { useState } from 'react';
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
 import { SpotlightCard } from './SpotlightCard';
 import { ImageIcon, LayoutGrid, Code2, FileText, ExternalLink } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 /* ------------------------------------------------------------------ */
-/*  Media placeholder helpers                                           */
+/*  Image placeholder                                                   */
 /* ------------------------------------------------------------------ */
-
-interface ImagePlaceholderProps {
-  label?: string;
-}
-
-const ImagePlaceholder = ({ label = 'Add Project Screenshot' }: ImagePlaceholderProps) => (
+const ImagePlaceholder = ({ label = 'Add Project Screenshot' }: { label?: string }) => (
   <div className="media-placeholder aspect-video group/ph relative">
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
       <div className="p-3 rounded-xl bg-gray-200/60 dark:bg-white/5 border border-dashed border-gray-300 dark:border-gray-700 group-hover/ph:border-brand/40 transition-colors">
         <ImageIcon className="w-7 h-7 text-gray-400 dark:text-gray-600 group-hover/ph:text-brand/60 transition-colors" />
       </div>
-      <span className="text-[10px] font-mono tracking-widest uppercase text-gray-400 dark:text-gray-600">
-        {label}
-      </span>
+      <span className="text-[10px] font-mono tracking-widest uppercase text-gray-400 dark:text-gray-600">{label}</span>
     </div>
   </div>
 );
 
 /* ------------------------------------------------------------------ */
-/*  PDF Placeholder — drops in for Ocean Nets project                  */
-/*  HOW TO USE: place your PDF in /public/ocean-nets.pdf               */
-/*  Then replace <PdfPlaceholder> with:                                */
-/*  <iframe src="/ocean-nets.pdf" className="w-full h-64 rounded-xl"/> */
+/*  YouTube embed                                                       */
 /* ------------------------------------------------------------------ */
+const YouTubeEmbed = ({ videoId, title }: { videoId: string; title: string }) => (
+  <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
+    <iframe
+      src={`https://www.youtube.com/embed/${videoId}`}
+      title={title}
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowFullScreen
+      className="w-full h-full border-0"
+    />
+  </div>
+);
 
-const PdfPlaceholder = () => {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <div
-      className="w-full rounded-xl overflow-hidden border-2 border-dashed border-gray-300 dark:border-gray-700
-                 hover:border-brand/50 transition-colors duration-300 aspect-[4/3] flex flex-col items-center
-                 justify-center bg-gradient-to-br from-gray-100 to-gray-200/60 dark:from-gray-800/60 dark:to-gray-900/60
-                 cursor-pointer group/pdf"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <div className={`p-4 rounded-2xl border border-dashed transition-colors duration-300
-        ${hovered ? 'border-brand/50 bg-brand/5' : 'border-gray-300 dark:border-gray-700 bg-gray-200/60 dark:bg-white/5'}`}>
-        <FileText className={`w-10 h-10 transition-colors duration-300 ${hovered ? 'text-brand/70' : 'text-gray-400 dark:text-gray-600'}`} />
-      </div>
-      <p className={`mt-4 text-[10px] font-mono tracking-widest uppercase transition-colors duration-300
-        ${hovered ? 'text-brand/60' : 'text-gray-400 dark:text-gray-600'}`}>
-        PDF Report Placeholder
-      </p>
-      <p className="mt-2 text-[9px] font-mono text-gray-300 dark:text-gray-700 text-center px-6 leading-relaxed">
-        Place your file at&nbsp;
-        <code className="bg-gray-200 dark:bg-gray-800 px-1 py-0.5 rounded">public/ocean-nets.pdf</code>
-        <br />
-        Then replace this block with an &lt;iframe&gt;
-      </p>
+/* ------------------------------------------------------------------ */
+/*  PDF card — click to open in new tab                               */
+/*  File: /public/ocean-nets.pdf                                       */
+/* ------------------------------------------------------------------ */
+const PdfCard = () => (
+  <motion.a
+    href="/ocean-nets.pdf"
+    target="_blank"
+    rel="noopener noreferrer"
+    whileHover={{ scale: 1.01 }}
+    whileTap={{ scale: 0.99 }}
+    className="flex aspect-video w-full flex-col items-center justify-center gap-5 rounded-xl
+               bg-gradient-to-br from-emerald-950/40 via-gray-900/60 to-gray-900/80
+               dark:from-emerald-950/50 dark:via-[#080810] dark:to-[#080810]
+               border border-emerald-500/20 hover:border-emerald-500/40
+               transition-all duration-300 cursor-pointer group/pdf"
+  >
+    <div className="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 group-hover/pdf:bg-emerald-500/15 transition-colors">
+      <FileText className="w-12 h-12 text-emerald-400" />
     </div>
-  );
-};
-
+    <div className="text-center">
+      <p className="text-white font-semibold text-base mb-1">Engineering Report</p>
+      <p className="text-gray-400 text-xs font-mono">ocean-nets.pdf</p>
+    </div>
+    <div className="flex items-center gap-2 px-5 py-2.5 rounded-full
+                    bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30
+                    text-emerald-300 text-sm font-medium transition-all duration-200
+                    group-hover/pdf:translate-y-0 translate-y-0">
+      <ExternalLink className="w-4 h-4" />
+      Open Full Report
+    </div>
+  </motion.a>
+);
 
 /* ------------------------------------------------------------------ */
-/*  Projects data — Synthetic Media removed, Ocean Nets gets PDF slot  */
+/*  Projects data                                                       */
 /* ------------------------------------------------------------------ */
-
 const projects = [
   {
     title: 'CodeQuest',
@@ -75,7 +79,8 @@ const projects = [
     icon: Code2,
     desc: 'Developed a gamified Python learning platform from the ground up, demonstrating the practical application of modern web technologies and full-stack development.',
     tech: ['React', 'Node.js', 'Python', 'Firebase'],
-    media: <ImagePlaceholder label="Add Project Screenshot / Demo Video" />,
+    // YouTube embed - videoId extracted from https://youtu.be/Bg4MvEbe72I
+    media: <YouTubeEmbed videoId="Bg4MvEbe72I" title="CodeQuest Demo" />,
   },
   {
     title: 'Ocean Nets to Floor Tiles',
@@ -85,12 +90,10 @@ const projects = [
     icon: LayoutGrid,
     desc: 'A physical engineering and manufacturing case study focused on sustainable design. Designed a process for recycling end-of-life fishing gear into 500mm modular flooring, utilizing polymer separation, shredding, and single-screw extrusion.',
     tech: ['Manufacturing', '3D Printing', 'Polymer Engineering'],
-    // PDF placeholder — swap for <iframe src="/ocean-nets.pdf" ...> once you place the file in /public/
-    media: <PdfPlaceholder />,
-    pdfNote: true,
+    media: <PdfCard />,
   },
   {
-    title: 'Web & Interactive Platforms',
+    title: 'Web and Interactive Platforms',
     subtitle: 'Ongoing Development',
     tag: 'Web Dev',
     tagColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
@@ -102,9 +105,8 @@ const projects = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  Section                                                            */
+/*  Section                                                             */
 /* ------------------------------------------------------------------ */
-
 export const Projects = () => (
   <section id="projects" className="py-24 px-4 md:px-8 bg-white dark:bg-[#080810]">
     <div className="max-w-7xl mx-auto">
@@ -116,20 +118,10 @@ export const Projects = () => (
       </SectionReveal>
 
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {projects.map(({ title, subtitle, tag, tagColor, icon: Icon, desc, media, tech, pdfNote }) => (
+        {projects.map(({ title, subtitle, tag, tagColor, icon: Icon, desc, media, tech }) => (
           <SpotlightCard key={title} className="overflow-hidden flex flex-col">
-            {/* Media / PDF area */}
+            {/* Media area */}
             <div className="p-4 pb-0">{media}</div>
-
-            {/* PDF how-to hint */}
-            {pdfNote && (
-              <div className="px-4 pt-2">
-                <div className="flex items-center gap-1.5 text-[10px] font-mono text-brand/70 bg-brand/5 border border-brand/10 rounded-lg px-3 py-1.5">
-                  <ExternalLink className="w-3 h-3" />
-                  <span>To embed your PDF: place it in <code className="font-bold">/public/</code> &amp; swap the placeholder for an &lt;iframe&gt;</span>
-                </div>
-              </div>
-            )}
 
             {/* Content */}
             <div className="p-6 flex flex-col gap-4 flex-1">

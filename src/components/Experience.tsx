@@ -51,8 +51,8 @@ const roles = [
     bg: 'bg-amber-500/10 dark:bg-amber-500/20',
     border: 'border-amber-500/20',
     bullets: [
-      'Operated POS systems to process attendee check-ins and generated gate passes.',
-      'Worked major regional events: WOW Awards Middle East, Icons of Porsche, Arabian Bike Week.',
+      'Deployed and managed end-to-end attendee registration infrastructure, engineering POS-driven check-in pipelines that processed thousands of entries with zero downtime across multiple high-profile events.',
+      'Delivered mission-critical gate pass generation and credentialing systems at major regional productions: WOW Awards Middle East, Icons of Porsche, and Arabian Bike Week.',
     ],
   },
 ];
