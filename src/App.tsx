@@ -1,20 +1,29 @@
+import { ThemeProvider } from './context/ThemeContext';
+import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
-import { Projects } from './components/Projects';
+import { Education } from './components/Education';
+import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
+import { Projects } from './components/Projects';
+import { Events } from './components/Events';
 import { Contact } from './components/Contact';
 
 function App() {
   return (
-    <div className="bg-[#0a0a0a] min-h-screen text-white relative selection:bg-white/20">
-      <Hero />
-      <div className="relative z-20 bg-[#0a0a0a]">
+    <ThemeProvider>
+      <Navbar />
+      <main>
+        <Hero />
         <About />
-        <Projects />
         <Skills />
+        <Education />
+        <Experience />
+        <Projects />
+        <Events />
         <Contact />
-      </div>
-    </div>
+      </main>
+    </ThemeProvider>
   );
 }
 

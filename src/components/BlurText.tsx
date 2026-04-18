@@ -5,54 +5,46 @@ interface BlurTextProps {
   text: string;
   delay?: number;
   className?: string;
+  once?: boolean;
 }
 
-export const BlurText: React.FC<BlurTextProps> = ({ text, delay = 0, className }) => {
+export const BlurText = ({ text, delay = 0, className, once = true }: BlurTextProps) => {
   const words = text.split(' ');
 
-  const container = {
+  const container: Variants = {
     hidden: { opacity: 0 },
-    visible: () => ({
+    visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.12, delayChildren: delay * 0.001 },
-    }),
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: delay / 1000,
+      },
+    },
   };
 
   const child: Variants = {
+    hidden: { opacity: 0, y: 16, filter: 'blur(8px)' },
     visible: {
       opacity: 1,
       y: 0,
       filter: 'blur(0px)',
-      transition: {
-        type: 'spring',
-        damping: 12,
-        stiffness: 100,
-      },
-    },
-    hidden: {
-      opacity: 0,
-      y: 20,
-      filter: 'blur(10px)',
-      transition: {
-        type: 'spring',
-        damping: 12,
-        stiffness: 100,
-      },
+      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
     },
   };
 
   return (
-    <motion.div
+    <motion.span
       variants={container}
       initial="hidden"
-      animate="visible"
-      className={cn('flex flex-wrap gap-[0.25em]', className)}
+      whileInView="visible"
+      viewport={{ once, margin: '-40px' }}
+      className={cn('inline-flex flex-wrap gap-[0.3em]', className)}
     >
-      {words.map((word, index) => (
-        <motion.span variants={child} key={index} className="inline-block">
+      {words.map((word, i) => (
+        <motion.span key={i} variants={child} className="inline-block">
           {word}
         </motion.span>
       ))}
-    </motion.div>
+    </motion.span>
   );
 };

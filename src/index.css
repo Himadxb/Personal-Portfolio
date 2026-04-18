@@ -1,19 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    scroll-behavior: smooth;
   }
-
   body {
-    @apply bg-[#0a0a0a] text-[#ededed] antialiased overflow-x-hidden selection:bg-white/20;
+    @apply bg-white text-gray-900 transition-colors duration-300 antialiased overflow-x-hidden;
     font-family: 'Inter', sans-serif;
+  }
+  .dark body {
+    @apply bg-[#080810] text-gray-100;
   }
 }
 
-.glass-card {
-  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl;
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-gray-200/80 dark:border-white/10 rounded-2xl shadow-lg;
+  }
+
+  /* Glassmorphism nav */
+  .glass-nav {
+    @apply bg-white/70 dark:bg-black/50 backdrop-blur-xl border-b border-gray-200/60 dark:border-white/10;
+  }
+
+  /* Section headings */
+  .section-heading {
+    @apply text-3xl md:text-5xl font-extrabold tracking-tight;
+  }
+
+  /* Accent gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent;
+  }
+
+  /* Skill pill */
+  .skill-pill {
+    @apply px-4 py-2 rounded-full text-sm font-medium border backdrop-blur-sm transition-all duration-200 cursor-default hover:scale-105;
+  }
+
+  /* Timeline line */
+  .timeline-line {
+    @apply absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-brand/50 via-accent/30 to-transparent;
+  }
+
+  /* Media placeholder */
+  .media-placeholder {
+    @apply w-full rounded-xl overflow-hidden flex items-center justify-center
+           bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800/60 dark:to-gray-900/60
+           border-2 border-dashed border-gray-300 dark:border-gray-700
+           text-gray-400 dark:text-gray-600 font-mono text-xs tracking-widest uppercase
+           transition-all duration-300 hover:border-brand/50 hover:text-brand/60;
+  }
+
+  /* Spotlight card wrapper */
+  .spotlight-wrap {
+    @apply relative overflow-hidden rounded-2xl;
+  }
+  .spotlight-wrap::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none rounded-2xl;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99,102,241,0.12), transparent 60%);
+  }
+  .spotlight-wrap:hover::before {
+    @apply opacity-100;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-transparent; }
+::-webkit-scrollbar-thumb { @apply bg-brand/40 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-brand/70; }
+
+/* Aurora hero background */
+.aurora-bg {
+  background: linear-gradient(135deg, #080810 0%, #0f0f2a 30%, #0d1a2e 60%, #0a0a14 100%);
+  position: relative;
+  overflow: hidden;
+}
+.aurora-bg::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg at 30% 40%,
+    rgba(99, 102, 241, 0.15) 0deg,
+    rgba(167, 139, 250, 0.1) 60deg,
+    transparent 120deg,
+    rgba(79, 70, 229, 0.1) 200deg,
+    rgba(99, 102, 241, 0.15) 360deg
+  );
+  animation: spin-slow 12s linear infinite;
+}
+.aurora-bg::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: conic-gradient(
+    from 180deg at 70% 60%,
+    rgba(167, 139, 250, 0.12) 0deg,
+    transparent 80deg,
+    rgba(99, 102, 241, 0.1) 160deg,
+    rgba(129, 140, 248, 0.08) 240deg,
+    transparent 320deg
+  );
+  animation: spin-slow 18s linear infinite reverse;
+}
+
+/* Light mode aurora */
+.light .aurora-bg,
+:root:not(.dark) .aurora-bg {
+  background: linear-gradient(135deg, #f8f8ff 0%, #eff0ff 30%, #e8eeff 60%, #f3f4ff 100%);
+}
+:root:not(.dark) .aurora-bg::before {
+  background: conic-gradient(
+    from 0deg at 30% 40%,
+    rgba(99, 102, 241, 0.06) 0deg,
+    rgba(167, 139, 250, 0.04) 60deg,
+    transparent 120deg,
+    rgba(79, 70, 229, 0.04) 200deg,
+    rgba(99, 102, 241, 0.06) 360deg
+  );
+}
+:root:not(.dark) .aurora-bg::after {
+  background: conic-gradient(
+    from 180deg at 70% 60%,
+    rgba(167, 139, 250, 0.05) 0deg,
+    transparent 80deg,
+    rgba(99, 102, 241, 0.04) 160deg,
+    rgba(129, 140, 248, 0.03) 240deg,
+    transparent 320deg
+  );
 }

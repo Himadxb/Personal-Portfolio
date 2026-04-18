@@ -1,59 +1,84 @@
-import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Globe, Code } from 'lucide-react';
+import { SectionReveal, SectionBadge } from './SectionReveal';
+import { BlurText } from './BlurText';
+import { MapPin, Phone, Mail, Globe, Code, ArrowUpRight } from 'lucide-react';
 
-export const Contact = () => {
-  return (
-    <section id="contact" className="py-24 px-4 md:px-8 max-w-4xl mx-auto text-center">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="glass-card p-8 md:p-16 relative overflow-hidden"
-      >
-        <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-blue-500/5 to-violet-500/5 -z-10"></div>
-        
-        <h2 className="text-3xl md:text-5xl font-bold mb-6 text-white/90">Let's build something together.</h2>
-        <p className="text-white/60 mb-12 font-light max-w-xl mx-auto text-lg">
-          Whether you have a project in mind or just want to say hi, my inbox is always open.
+const contactItems = [
+  { icon: MapPin, label: 'Location', value: 'Dubai, UAE', href: undefined },
+  { icon: Phone, label: 'Phone', value: '+971-54-498-8909', href: 'tel:+971544988909' },
+  { icon: Mail, label: 'Email', value: 'rajabshahzad101@gmail.com', href: 'mailto:rajabshahzad101@gmail.com' },
+];
+
+const socials = [
+  { icon: Globe, label: 'LinkedIn', href: '#' },
+  { icon: Code, label: 'GitHub', href: 'https://github.com/Himadxb' },
+];
+
+export const Contact = () => (
+  <section id="contact" className="py-24 px-4 md:px-8 bg-white dark:bg-[#080810]">
+    <div className="max-w-4xl mx-auto text-center">
+      <SectionReveal>
+        <SectionBadge label="Contact" />
+        <h2 className="section-heading text-gray-900 dark:text-white mb-4">
+          <BlurText text="Let's build something together." />
+        </h2>
+        <p className="text-gray-500 dark:text-gray-400 mb-14 max-w-lg mx-auto">
+          Whether you have a project in mind, a collaboration, or just want to talk tech — reach out.
         </p>
+      </SectionReveal>
 
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 mb-12">
-          <div className="flex items-center gap-3 text-white/80 hover:text-white transition-colors">
-            <div className="p-3 bg-white/5 rounded-full border border-white/10">
-              <MapPin className="w-5 h-5" />
-            </div>
-            <span>Dubai, UAE</span>
+      {/* Contact details */}
+      <SectionReveal delay={100}>
+        <div className="glass-card p-8 md:p-10 mb-8 relative overflow-hidden">
+          <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-brand/5 dark:bg-brand/10 blur-3xl pointer-events-none" />
+          <div className="grid sm:grid-cols-3 gap-6 relative z-10">
+            {contactItems.map(({ icon: Icon, label, value, href }) => (
+              <div key={label} className="flex flex-col items-center gap-3">
+                <div className="w-12 h-12 rounded-xl bg-brand/10 dark:bg-brand/20 flex items-center justify-center">
+                  <Icon className="w-5 h-5 text-brand" />
+                </div>
+                <p className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500">{label}</p>
+                {href ? (
+                  <a
+                    href={href}
+                    className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand dark:hover:text-brand transition-colors"
+                  >
+                    {value}
+                  </a>
+                ) : (
+                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300">{value}</p>
+                )}
+              </div>
+            ))}
           </div>
-          
-          <a href="tel:+971544988909" className="flex items-center gap-3 text-white/80 hover:text-white transition-colors">
-            <div className="p-3 bg-white/5 rounded-full border border-white/10">
-              <Phone className="w-5 h-5" />
-            </div>
-            <span>+971-54-498-8909</span>
-          </a>
-          
-          <a href="mailto:rajabshahzad101@gmail.com" className="flex items-center gap-3 text-white/80 hover:text-white transition-colors">
-            <div className="p-3 bg-white/5 rounded-full border border-white/10">
-              <Mail className="w-5 h-5" />
-            </div>
-            <span>rajabshahzad101@gmail.com</span>
-          </a>
         </div>
+      </SectionReveal>
 
-        <div className="flex items-center justify-center gap-6">
-          <a href="#" className="p-4 bg-white/5 rounded-full border border-white/10 text-white/70 hover:text-white hover:bg-white/10 hover:-translate-y-1 transition-all">
-            <Globe className="w-6 h-6" />
-          </a>
-          <a href="#" className="p-4 bg-white/5 rounded-full border border-white/10 text-white/70 hover:text-white hover:bg-white/10 hover:-translate-y-1 transition-all">
-            <Code className="w-6 h-6" />
-          </a>
+      {/* Socials */}
+      <SectionReveal delay={200}>
+        <div className="flex items-center justify-center gap-4">
+          {socials.map(({ icon: Icon, label, href }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-5 py-3 rounded-xl glass-card text-sm font-medium text-gray-700 dark:text-gray-300
+                         hover:text-brand dark:hover:text-brand hover:-translate-y-1 transition-all duration-200 group"
+            >
+              <Icon className="w-4 h-4" />
+              {label}
+              <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+            </a>
+          ))}
         </div>
-      </motion.div>
-      
-      <div className="mt-16 text-white/40 text-sm font-light">
-        © {new Date().getFullYear()} Rajab Shahzad. All rights reserved.
-      </div>
-    </section>
-  );
-};
+      </SectionReveal>
+
+      {/* Footer */}
+      <SectionReveal delay={300}>
+        <p className="mt-20 text-xs text-gray-300 dark:text-gray-700 font-mono">
+          &copy; {new Date().getFullYear()} Rajab Shahzad — All rights reserved.
+        </p>
+      </SectionReveal>
+    </div>
+  </section>
+);
