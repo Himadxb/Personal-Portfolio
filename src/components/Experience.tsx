@@ -1,23 +1,59 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
-import { Users, Car } from 'lucide-react';
+import { Users, Car, Monitor, Zap } from 'lucide-react';
 
 const roles = [
   {
     icon: Users,
-    role: 'Student Council President',
+    role: 'President, Student Council',
     org: 'Curtin University Dubai',
-    desc: 'Leading student initiatives, bridging communication between the student body and university management, and executing large-scale campus events.',
+    period: 'Sep 2025 – Present',
     color: 'text-brand',
     bg: 'bg-brand/10 dark:bg-brand/20',
+    border: 'border-brand/20',
+    bullets: [
+      'Represent student body and advocate for their needs.',
+      'Coordinate council meetings and campus-wide events.',
+    ],
   },
   {
     icon: Car,
     role: 'President, REVV Society',
     org: 'Curtin University Dubai',
-    desc: 'Organizing and leading automotive and community-driven events, fostering a strong network of enthusiasts across the UAE.',
+    period: 'Jan 2025 – Present',
     color: 'text-accent',
     bg: 'bg-accent/10 dark:bg-accent/20',
+    border: 'border-accent/20',
+    bullets: [
+      'Led and organized car club events, group drives, and exhibitions.',
+      'Grew a strong automotive enthusiast network across the UAE.',
+    ],
+  },
+  {
+    icon: Monitor,
+    role: 'Website & Design Officer – Communications',
+    org: 'Curtin University Dubai',
+    period: 'Sep 2024 – Sep 2025',
+    color: 'text-sky-500',
+    bg: 'bg-sky-500/10 dark:bg-sky-500/20',
+    border: 'border-sky-500/20',
+    bullets: [
+      'Updated the university events calendar, ensuring accurate and timely information.',
+      'Designed and edited high-quality reels for @curtinlifedubai Instagram to engage students.',
+    ],
+  },
+  {
+    icon: Zap,
+    role: 'Event Technology & Logistics Specialist',
+    org: 'Freelance',
+    period: 'Ongoing',
+    color: 'text-amber-500',
+    bg: 'bg-amber-500/10 dark:bg-amber-500/20',
+    border: 'border-amber-500/20',
+    bullets: [
+      'Operated POS systems to process attendee check-ins and generated gate passes.',
+      'Worked major regional events: WOW Awards Middle East, Icons of Porsche, Arabian Bike Week.',
+    ],
   },
 ];
 
@@ -32,16 +68,26 @@ export const Experience = () => (
       </SectionReveal>
 
       <div className="grid md:grid-cols-2 gap-6">
-        {roles.map(({ icon: Icon, role, org, desc, color, bg }, i) => (
-          <SectionReveal key={role} delay={i * 150}>
-            <div className="glass-card p-8 h-full flex flex-col gap-5 hover:-translate-y-1 transition-transform duration-200">
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${bg}`}>
-                <Icon className={`w-7 h-7 ${color}`} />
+        {roles.map(({ icon: Icon, role, org, period, color, bg, border, bullets }, i) => (
+          <SectionReveal key={role} delay={i * 120}>
+            <div className={`glass-card p-8 h-full flex flex-col gap-5 hover:-translate-y-1 transition-transform duration-200 border ${border}`}>
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${bg}`}>
+                <Icon className={`w-6 h-6 ${color}`} />
               </div>
-              <div>
-                <p className={`text-xs font-mono uppercase tracking-widest mb-1 ${color}`}>{org}</p>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{role}</h3>
-                <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{desc}</p>
+              <div className="flex-1">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                  <p className={`text-xs font-mono uppercase tracking-widest ${color}`}>{org}</p>
+                  <span className="font-mono text-[11px] text-gray-400 dark:text-gray-500">{period}</span>
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">{role}</h3>
+                <ul className="space-y-2">
+                  {bullets.map((b, j) => (
+                    <li key={j} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
+                      <span className={`mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full ${color.replace('text-', 'bg-')}`} />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </SectionReveal>

@@ -1,10 +1,29 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
-import { GraduationCap, BookOpen, Cpu } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 
-const details = [
-  { icon: BookOpen, text: 'Built a strong technical foundation in full-stack development (React, Node.js, Python).' },
-  { icon: Cpu, text: 'Demonstrated capability in conceptualizing and executing complex engineering and AI-driven projects.' },
+const degrees = [
+  {
+    degree: 'Bachelor of Information Technology',
+    institution: 'Curtin University Dubai',
+    period: '2023 – Present',
+    note: 'Currently in final year.',
+    highlight: true,
+  },
+  {
+    degree: 'Foundation Studies (IT Stream)',
+    institution: 'Curtin University Dubai',
+    period: '2022 – 2023',
+    note: 'Completed with High Distinction.',
+    highlight: false,
+  },
+  {
+    degree: 'IGCSE',
+    institution: 'The Westminster School, Dubai',
+    period: '2020 – 2021',
+    note: '',
+    highlight: false,
+  },
 ];
 
 export const Education = () => (
@@ -17,41 +36,48 @@ export const Education = () => (
         </h2>
       </SectionReveal>
 
-      <SectionReveal delay={150}>
-        <div className="glass-card p-8 md:p-10 relative overflow-hidden">
-          {/* Decorative gradient */}
-          <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-brand/5 dark:bg-brand/10 blur-3xl pointer-events-none" />
+      <div className="relative">
+        {/* Timeline vertical line */}
+        <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-brand/40 via-brand/20 to-transparent hidden sm:block" />
 
-          <div className="flex flex-col md:flex-row md:items-start gap-6 relative z-10">
-            <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-brand/10 dark:bg-brand/20 flex items-center justify-center">
-              <GraduationCap className="w-8 h-8 text-brand" />
-            </div>
+        <div className="flex flex-col gap-6">
+          {degrees.map(({ degree, institution, period, note, highlight }, i) => (
+            <SectionReveal key={degree} delay={i * 150}>
+              <div className="sm:pl-16 relative">
+                {/* Timeline dot */}
+                <div className={`absolute left-4 top-6 w-5 h-5 rounded-full border-2 border-brand hidden sm:flex items-center justify-center
+                  ${highlight ? 'bg-brand' : 'bg-white dark:bg-[#080810]'}`}>
+                  {highlight && <div className="w-2 h-2 rounded-full bg-white" />}
+                </div>
 
-            <div className="flex-1">
-              <p className="text-xs font-mono uppercase tracking-widest text-brand mb-2">
-                Currently Enrolled
-              </p>
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
-                Final-Year Information Technology Student
-              </h3>
-              <p className="text-base font-medium text-gray-500 dark:text-gray-400 mb-6">
-                Curtin University Dubai
-              </p>
-
-              <div className="space-y-4">
-                {details.map(({ icon: Icon, text }, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 flex items-center justify-center mt-0.5">
-                      <Icon className="w-4 h-4 text-brand" />
+                <div className={`glass-card p-6 md:p-8 relative overflow-hidden ${highlight ? 'border-brand/30 dark:border-brand/40' : ''}`}>
+                  {highlight && (
+                    <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-brand/5 dark:bg-brand/10 blur-2xl pointer-events-none" />
+                  )}
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0
+                        ${highlight ? 'bg-brand/10 dark:bg-brand/20' : 'bg-gray-100 dark:bg-white/5'}`}>
+                        <GraduationCap className={`w-4 h-4 ${highlight ? 'text-brand' : 'text-gray-400'}`} />
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-gray-900 dark:text-white">{degree}</h3>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{institution}</p>
+                      </div>
                     </div>
-                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{text}</p>
+                    <span className="font-mono text-xs text-brand bg-brand/10 dark:bg-brand/20 px-3 py-1 rounded-full self-start sm:self-auto flex-shrink-0">
+                      {period}
+                    </span>
                   </div>
-                ))}
+                  {note && (
+                    <p className="mt-2 ml-12 text-sm text-gray-500 dark:text-gray-400 italic">{note}</p>
+                  )}
+                </div>
               </div>
-            </div>
-          </div>
+            </SectionReveal>
+          ))}
         </div>
-      </SectionReveal>
+      </div>
     </div>
   </section>
 );

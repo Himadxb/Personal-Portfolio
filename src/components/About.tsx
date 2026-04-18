@@ -21,16 +21,16 @@ export const About = () => (
       <div className="grid lg:grid-cols-2 gap-12 items-start">
         <SectionReveal delay={100}>
           <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400 mb-6">
-            I am a dependable, team-oriented IT student with a strong foundation in full-stack
-            development, content creation, and project management.
+            Final-year Information Technology student at Curtin University Dubai. Equipped with a
+            strong foundation in coding and driven by a passion for continuous growth.
           </p>
           <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400 mb-6">
-            I thrive on solving complex problems—whether that is building web platforms, pushing
-            the boundaries of AI-driven media, or executing large-scale events.
+            Recognised as a dependable, team-oriented individual with clear and purposeful
+            communication skills.
           </p>
           <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-            Outside of development and design, I keep my energy flowing through music, basketball,
-            cycling, and skating.
+            Diverse interests in music, basketball, cycling and skating help maintain balance,
+            energy and creative inspiration.
           </p>
         </SectionReveal>
 

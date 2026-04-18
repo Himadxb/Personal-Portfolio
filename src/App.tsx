@@ -7,6 +7,7 @@ import { Experience } from './components/Experience';
 import { Skills } from './components/Skills';
 import { Projects } from './components/Projects';
 import { Events } from './components/Events';
+import { Awards } from './components/Awards';
 import { Contact } from './components/Contact';
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         <Experience />
         <Projects />
         <Events />
+        <Awards />
         <Contact />
       </main>
     </ThemeProvider>

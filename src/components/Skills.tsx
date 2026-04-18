@@ -1,19 +1,33 @@
+import { motion } from 'framer-motion';
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
-import { motion } from 'framer-motion';
 
 const skills = {
   Technical: {
     color: 'bg-brand/10 dark:bg-brand/15 text-brand border-brand/20',
-    items: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Firebase', 'C', 'Python', '3D Printing', 'Blender'],
+    items: [
+      'HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Firebase',
+      'C', 'Python', '3D Printing', 'Blender',
+      'Microsoft Office Specialist', 'POS Systems', 'CRM',
+    ],
   },
   Creative: {
     color: 'bg-accent/10 dark:bg-accent/15 text-accent border-accent/20',
-    items: ['Photography & Videography', 'Photoshop', 'Premiere Pro', 'CapCut', 'Canva', 'UI/UX Design'],
+    items: [
+      'Photography & Videography',
+      'Photoshop', 'Adobe Premiere', 'CapCut', 'Canva',
+      'UI/UX Design', 'Content Creation',
+    ],
   },
   'Soft Skills': {
     color: 'bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
-    items: ['Leadership', 'Project & Event Management', 'Communication', 'Time Management', 'Teamwork & Creativity'],
+    items: [
+      'Events Planning & Execution',
+      'Project Management',
+      'Leadership',
+      'Time Management',
+      'Teamwork',
+    ],
   },
 };
 

@@ -1,6 +1,6 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
-import { MapPin, Phone, Mail, Globe, Code, ArrowUpRight } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe, GitBranch, ArrowUpRight } from 'lucide-react';
 
 const contactItems = [
   { icon: MapPin, label: 'Location', value: 'Dubai, UAE', href: undefined },
@@ -9,12 +9,22 @@ const contactItems = [
 ];
 
 const socials = [
-  { icon: Globe, label: 'LinkedIn', href: '#' },
-  { icon: Code, label: 'GitHub', href: 'https://github.com/Himadxb' },
+  {
+    icon: Globe,
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/rajab-shahzad/',
+    display: 'linkedin.com/in/rajab-shahzad',
+  },
+  {
+    icon: GitBranch,
+    label: 'GitHub',
+    href: 'https://github.com/Himadxb',
+    display: 'github.com/Himadxb',
+  },
 ];
 
 export const Contact = () => (
-  <section id="contact" className="py-24 px-4 md:px-8 bg-white dark:bg-[#080810]">
+  <section id="contact" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0a0a14]">
     <div className="max-w-4xl mx-auto text-center">
       <SectionReveal>
         <SectionBadge label="Contact" />
@@ -55,18 +65,20 @@ export const Contact = () => (
 
       {/* Socials */}
       <SectionReveal delay={200}>
-        <div className="flex items-center justify-center gap-4">
-          {socials.map(({ icon: Icon, label, href }) => (
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          {socials.map(({ icon: Icon, label, href, display }) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-3 rounded-xl glass-card text-sm font-medium text-gray-700 dark:text-gray-300
-                         hover:text-brand dark:hover:text-brand hover:-translate-y-1 transition-all duration-200 group"
+              className="flex items-center gap-3 px-6 py-3 rounded-xl glass-card text-sm font-medium
+                         text-gray-700 dark:text-gray-300 hover:text-brand dark:hover:text-brand
+                         hover:-translate-y-1 transition-all duration-200 group w-full sm:w-auto justify-center"
             >
               <Icon className="w-4 h-4" />
-              {label}
+              <span>{label}</span>
+              <span className="text-xs text-gray-400 font-mono hidden md:inline">— {display}</span>
               <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
             </a>
           ))}
