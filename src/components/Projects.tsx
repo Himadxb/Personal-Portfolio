@@ -1,26 +1,10 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
 import { SpotlightCard } from './SpotlightCard';
-import { ImageIcon, LayoutGrid, Code2, FileText, ExternalLink } from 'lucide-react';
+import { LayoutGrid, Code2, FileText, ExternalLink, GitBranch } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-/* ------------------------------------------------------------------ */
-/*  Image placeholder                                                   */
-/* ------------------------------------------------------------------ */
-const ImagePlaceholder = ({ label = 'Add Project Screenshot' }: { label?: string }) => (
-  <div className="media-placeholder aspect-video group/ph relative">
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-      <div className="p-3 rounded-xl bg-gray-200/60 dark:bg-white/5 border border-dashed border-gray-300 dark:border-gray-700 group-hover/ph:border-brand/40 transition-colors">
-        <ImageIcon className="w-7 h-7 text-gray-400 dark:text-gray-600 group-hover/ph:text-brand/60 transition-colors" />
-      </div>
-      <span className="text-[10px] font-mono tracking-widest uppercase text-gray-400 dark:text-gray-600">{label}</span>
-    </div>
-  </div>
-);
-
-/* ------------------------------------------------------------------ */
-/*  YouTube embed                                                       */
-/* ------------------------------------------------------------------ */
+// Embedded demo video card.
 const YouTubeEmbed = ({ videoId, title }: { videoId: string; title: string }) => (
   <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
     <iframe
@@ -28,15 +12,13 @@ const YouTubeEmbed = ({ videoId, title }: { videoId: string; title: string }) =>
       title={title}
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowFullScreen
+      loading="lazy"
       className="w-full h-full border-0"
     />
   </div>
 );
 
-/* ------------------------------------------------------------------ */
-/*  PDF card — click to open in new tab                               */
-/*  File: /public/ocean-nets.pdf                                       */
-/* ------------------------------------------------------------------ */
+// PDF project card linking to the report in /public.
 const PdfCard = () => (
   <motion.a
     href="/ocean-nets.pdf"
@@ -67,9 +49,6 @@ const PdfCard = () => (
   </motion.a>
 );
 
-/* ------------------------------------------------------------------ */
-/*  Projects data                                                       */
-/* ------------------------------------------------------------------ */
 const projects = [
   {
     title: 'CodeQuest',
@@ -79,7 +58,6 @@ const projects = [
     icon: Code2,
     desc: 'Developed a gamified Python learning platform from the ground up, demonstrating the practical application of modern web technologies and full-stack development.',
     tech: ['React', 'Node.js', 'Python', 'Firebase'],
-    // YouTube embed - videoId extracted from https://youtu.be/Bg4MvEbe72I
     media: <YouTubeEmbed videoId="Bg4MvEbe72I" title="CodeQuest Demo" />,
   },
   {
@@ -100,13 +78,18 @@ const projects = [
     icon: Code2,
     desc: 'Leveraging React, Node.js, HTML, CSS, JavaScript, and Firebase to build responsive, user-focused web applications with modern UI/UX principles.',
     tech: ['React', 'Node.js', 'Firebase', 'HTML', 'CSS', 'JavaScript'],
-    media: <ImagePlaceholder label="Add Platform Screenshot / Demo" />,
+    media: (
+      <img
+        src="/projects/web-dev.png"
+        alt="Web and Interactive Platforms preview"
+        className="aspect-video w-full rounded-xl object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/*  Section                                                             */
-/* ------------------------------------------------------------------ */
 export const Projects = () => (
   <section id="projects" className="py-24 px-4 md:px-8 bg-white dark:bg-[#080810]">
     <div className="max-w-7xl mx-auto">
@@ -120,10 +103,7 @@ export const Projects = () => (
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
         {projects.map(({ title, subtitle, tag, tagColor, icon: Icon, desc, media, tech }) => (
           <SpotlightCard key={title} className="overflow-hidden flex flex-col">
-            {/* Media area */}
             <div className="p-4 pb-0">{media}</div>
-
-            {/* Content */}
             <div className="p-6 flex flex-col gap-4 flex-1">
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -151,6 +131,39 @@ export const Projects = () => (
             </div>
           </SpotlightCard>
         ))}
+
+        <SpotlightCard className="overflow-hidden flex flex-col">
+          <div className="p-6 flex flex-col gap-4 flex-1 justify-between">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="text-xs font-mono uppercase tracking-widest px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 inline-block mb-2">
+                  More Work
+                </span>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white">More Projects on GitHub</h3>
+                <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Open-source and ongoing builds</p>
+              </div>
+              <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-gray-100 dark:bg-white/5 flex items-center justify-center">
+                <GitBranch className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+              </div>
+            </div>
+
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              Checkout the GitHub for more projects and active development work.
+            </p>
+
+            <motion.a
+              href="https://github.com/Himadxb"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.99 }}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition-colors"
+            >
+              Checkout GitHub
+              <ExternalLink className="w-4 h-4" />
+            </motion.a>
+          </div>
+        </SpotlightCard>
       </div>
     </div>
   </section>

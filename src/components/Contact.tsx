@@ -32,7 +32,7 @@ export const Contact = () => (
           <BlurText text="Let's build something together." />
         </h2>
         <p className="text-gray-500 dark:text-gray-400 mb-14 max-w-lg mx-auto">
-          Whether you have a project in mind, a collaboration, or just want to talk tech — reach out.
+          Whether you have a project in mind, a collaboration, just want to talk tech, events or just want to say hi, reach out.
         </p>
       </SectionReveal>
 

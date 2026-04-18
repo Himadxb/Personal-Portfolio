@@ -7,7 +7,7 @@ const degrees = [
     degree: 'Bachelor of Information Technology',
     institution: 'Curtin University Dubai',
     period: '2023 – Present',
-    note: 'Currently in final year.',
+    note: "Currently in final year. Planning for a Master's in Australia, Germany, or the Netherlands.",
     highlight: true,
   },
   {

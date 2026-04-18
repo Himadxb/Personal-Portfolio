@@ -5,36 +5,64 @@ import { Award } from 'lucide-react';
 
 const awards = [
   {
-    title: 'Curtin Dubai Student Council Badge',
-    issuer: 'Curtin University Dubai',
-    date: '2024',
+    title: 'Curtin Dubai Student Council - 2025',
+    issuer: 'Curtin University',
+    date: 'Issued Nov 2025',
+    credentialId: 'Credential ID: 697c4202e55109d4f39ef791',
     color: 'text-brand',
     bg: 'bg-brand/10 dark:bg-brand/20',
     border: 'border-brand/20',
   },
   {
-    title: 'Curtin Volunteers! Dubai Badge',
-    issuer: 'Curtin University Dubai',
-    date: '2023',
+    title: 'CCNA: Switching, Routing, and Wireless Essentials',
+    issuer: 'Cisco',
+    date: 'Issued Dec 2025',
     color: 'text-accent',
     bg: 'bg-accent/10 dark:bg-accent/20',
     border: 'border-accent/20',
   },
   {
-    title: 'Certificate of Appreciation',
-    issuer: 'BeingShe',
-    date: 'May 2023',
+    title: 'CCNA: Enterprise Networking, Security, and Automation',
+    issuer: 'Cisco',
+    date: 'Issued Dec 2025',
     color: 'text-rose-500',
     bg: 'bg-rose-500/10 dark:bg-rose-500/20',
     border: 'border-rose-500/20',
   },
   {
-    title: 'High Achievers Recognition',
-    issuer: 'Curtin University Dubai',
-    date: 'April 2023',
+    title: 'CCNA: Introduction to Networks',
+    issuer: 'Cisco',
+    date: 'Issued Aug 2025',
     color: 'text-amber-500',
     bg: 'bg-amber-500/10 dark:bg-amber-500/20',
     border: 'border-amber-500/20',
+  },
+  {
+    title: 'Curtin Dubai Student Council - 2024',
+    issuer: 'Curtin University',
+    date: 'Issued Nov 2024',
+    credentialId: 'Credential ID: 67ec848de527ff56d91b684a',
+    color: 'text-indigo-500',
+    bg: 'bg-indigo-500/10 dark:bg-indigo-500/20',
+    border: 'border-indigo-500/20',
+  },
+  {
+    title: 'Curtin Volunteers! Dubai - 2023',
+    issuer: 'Curtin University',
+    date: 'Issued Nov 2023',
+    credentialId: 'Credential ID: 65a8cc913bbbd9686ba54db8',
+    color: 'text-emerald-500',
+    bg: 'bg-emerald-500/10 dark:bg-emerald-500/20',
+    border: 'border-emerald-500/20',
+  },
+  {
+    title: 'Curtin Volunteers! Dubai - 2022',
+    issuer: 'Curtin University',
+    date: 'Issued Nov 2022',
+    credentialId: 'Credential ID: 63d3645a85a4305f4d980296',
+    color: 'text-cyan-500',
+    bg: 'bg-cyan-500/10 dark:bg-cyan-500/20',
+    border: 'border-cyan-500/20',
   },
 ];
 
@@ -49,7 +77,7 @@ export const Awards = () => (
       </SectionReveal>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {awards.map(({ title, issuer, date, color, bg, border }, i) => (
+        {awards.map(({ title, issuer, date, credentialId, color, bg, border }, i) => (
           <motion.div
             key={title}
             initial={{ opacity: 0, y: 24 }}
@@ -65,6 +93,9 @@ export const Awards = () => (
               <p className={`text-xs font-mono uppercase tracking-widest mb-1 ${color}`}>{issuer}</p>
               <h3 className="text-sm font-bold text-gray-900 dark:text-white leading-snug mb-2">{title}</h3>
               <span className={`text-xs font-mono px-2 py-0.5 rounded-full ${bg} ${color}`}>{date}</span>
+              {credentialId && (
+                <p className="mt-2 text-[11px] font-mono text-gray-500 dark:text-gray-400">{credentialId}</p>
+              )}
             </div>
           </motion.div>
         ))}

@@ -9,6 +9,7 @@ const roles = [
     org: 'Curtin University Dubai',
     period: 'Sep 2025 – Present',
     color: 'text-brand',
+    bulletColor: 'bg-brand',
     bg: 'bg-brand/10 dark:bg-brand/20',
     border: 'border-brand/20',
     bullets: [
@@ -22,6 +23,7 @@ const roles = [
     org: 'Curtin University Dubai',
     period: 'Jan 2025 – Present',
     color: 'text-accent',
+    bulletColor: 'bg-accent',
     bg: 'bg-accent/10 dark:bg-accent/20',
     border: 'border-accent/20',
     bullets: [
@@ -35,6 +37,7 @@ const roles = [
     org: 'Curtin University Dubai',
     period: 'Sep 2024 – Sep 2025',
     color: 'text-sky-500',
+    bulletColor: 'bg-sky-400 dark:bg-sky-300',
     bg: 'bg-sky-500/10 dark:bg-sky-500/20',
     border: 'border-sky-500/20',
     bullets: [
@@ -48,6 +51,7 @@ const roles = [
     org: 'Freelance',
     period: 'Ongoing',
     color: 'text-amber-500',
+    bulletColor: 'bg-amber-400 dark:bg-amber-300',
     bg: 'bg-amber-500/10 dark:bg-amber-500/20',
     border: 'border-amber-500/20',
     bullets: [
@@ -68,7 +72,9 @@ export const Experience = () => (
       </SectionReveal>
 
       <div className="grid md:grid-cols-2 gap-6">
-        {roles.map(({ icon: Icon, role, org, period, color, bg, border, bullets }, i) => (
+        {roles.map(({ icon: Icon, role, org, period, color, bulletColor, bg, border, bullets }, i) => {
+          const bulletDotClass = bulletColor;
+          return (
           <SectionReveal key={role} delay={i * 120}>
             <div className={`glass-card p-8 h-full flex flex-col gap-5 hover:-translate-y-1 transition-transform duration-200 border ${border}`}>
               <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${bg}`}>
@@ -83,7 +89,7 @@ export const Experience = () => (
                 <ul className="space-y-2">
                   {bullets.map((b, j) => (
                     <li key={j} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
-                      <span className={`mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full ${color.replace('text-', 'bg-')}`} />
+                      <span className={`mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full ring-1 ring-white/40 ${bulletDotClass}`} />
                       {b}
                     </li>
                   ))}
@@ -91,7 +97,7 @@ export const Experience = () => (
               </div>
             </div>
           </SectionReveal>
-        ))}
+        )})}
       </div>
     </div>
   </section>

@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#education' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Volunteering', href: '#volunteering' },
   { label: 'Projects', href: '#projects' },
   { label: 'Events', href: '#events' },
   { label: 'Goals', href: '#goals' },

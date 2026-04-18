@@ -4,8 +4,8 @@ import { Code2, Cpu, Users } from 'lucide-react';
 
 const highlights = [
   { icon: Code2, label: 'Full-Stack Development', value: 'React · Node.js · Firebase' },
-  { icon: Cpu, label: 'AI & Creative Tech', value: 'Synthetic Media · 3D · Blender' },
-  { icon: Users, label: 'Leadership', value: 'Student Council President' },
+  { icon: Cpu, label: 'Media & Creative Tech', value: 'Media · 3D · Blender' },
+  { icon: Users, label: 'Leadership', value: 'Student Council & REVV Society President' },
 ];
 
 export const About = () => (
@@ -27,6 +27,9 @@ export const About = () => (
           <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400 mb-6">
             Recognised as a dependable, team-oriented individual with clear and purposeful
             communication skills.
+          </p>
+          <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400 mb-6">
+            Currently exploring Master's opportunities in Australia, Germany, and the Netherlands.
           </p>
           <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400">
             Diverse interests in music, basketball, cycling and skating help maintain balance,
