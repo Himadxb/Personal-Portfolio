@@ -5,15 +5,6 @@ import { Award } from 'lucide-react';
 
 const awards = [
   {
-    title: 'Curtin Dubai Student Council - 2025',
-    issuer: 'Curtin University',
-    date: 'Issued Nov 2025',
-    credentialId: 'Credential ID: 697c4202e55109d4f39ef791',
-    color: 'text-brand',
-    bg: 'bg-brand/10 dark:bg-brand/20',
-    border: 'border-brand/20',
-  },
-  {
     title: 'CCNA: Switching, Routing, and Wireless Essentials',
     issuer: 'Cisco',
     date: 'Issued Dec 2025',
@@ -36,6 +27,23 @@ const awards = [
     color: 'text-amber-500',
     bg: 'bg-amber-500/10 dark:bg-amber-500/20',
     border: 'border-amber-500/20',
+  },
+  {
+    title: 'Microsoft Office Specialist: Word, Excel, PowerPoint, Access',
+    issuer: 'Microsoft',
+    date: 'Issued 2023',
+    color: 'text-sky-500',
+    bg: 'bg-sky-500/10 dark:bg-sky-500/20',
+    border: 'border-sky-500/20',
+  },
+  {
+    title: 'Curtin Dubai Student Council - 2025',
+    issuer: 'Curtin University',
+    date: 'Issued Nov 2025',
+    credentialId: 'Credential ID: 697c4202e55109d4f39ef791',
+    color: 'text-brand',
+    bg: 'bg-brand/10 dark:bg-brand/20',
+    border: 'border-brand/20',
   },
   {
     title: 'Curtin Dubai Student Council - 2024',
