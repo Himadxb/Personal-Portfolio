@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
 import { SpotlightCard } from './SpotlightCard';
-import { LayoutGrid, Code2, FileText, ExternalLink, GitBranch } from 'lucide-react';
+import { LayoutGrid, Code2, FileText, ExternalLink, GitBranch, ShieldCheck, Bug, Gamepad2, Music } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 // Embedded demo video card.
@@ -49,16 +50,41 @@ const PdfCard = () => (
   </motion.a>
 );
 
-const projects = [
+interface Project {
+  title: string;
+  subtitle: string;
+  tag: string;
+  tagColor: string;
+  icon: typeof Code2;
+  desc: string;
+  tech: string[];
+  media?: ReactNode;
+  href?: string;
+  linkLabel?: string;
+}
+
+const projects: Project[] = [
+  {
+    title: 'Secure Company Website',
+    subtitle: 'Real Content for Real People',
+    tag: 'Security',
+    tagColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400',
+    icon: ShieldCheck,
+    desc: 'Built a full company website with a CRM, Zapier workflows, API integrations and online payments. Hardened it against XSS, SQL injection and CSRF, set up SSL/TLS and security headers, and tested it before launch.',
+    tech: ['OWASP Top 10', 'SSL/TLS', 'CRM', 'Zapier', 'Payments'],
+    // TODO: add a live link and screenshot once the client site URL is confirmed.
+  },
   {
     title: 'CodeQuest',
     subtitle: 'University Capstone',
     tag: 'Full-Stack',
     tagColor: 'bg-brand/10 text-brand',
     icon: Code2,
-    desc: 'Developed a gamified Python learning platform from the ground up, demonstrating the practical application of modern web technologies and full-stack development.',
-    tech: ['React', 'Node.js', 'Python', 'Firebase'],
+    desc: 'A gamified Python learning platform with coding challenges that run live through the Judge0 API, Firebase login, XP and badge tracking, and a leaderboard. Built over 12 sprints with Git and Agile.',
+    tech: ['React', 'Node.js', 'Firebase', 'Judge0'],
     media: <YouTubeEmbed videoId="Bg4MvEbe72I" title="CodeQuest Demo" />,
+    href: 'https://github.com/Himadxb/Capstone-Project-CodeQuest-INIT',
+    linkLabel: 'View on GitHub',
   },
   {
     title: 'Ocean Nets to Floor Tiles',
@@ -71,22 +97,66 @@ const projects = [
     media: <PdfCard />,
   },
   {
-    title: 'Web and Interactive Platforms',
-    subtitle: 'Ongoing Development',
+    title: 'Shahid Jewelers Website',
+    subtitle: 'Client Project',
     tag: 'Web Dev',
     tagColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
     icon: Code2,
-    desc: 'Leveraging React, Node.js, HTML, CSS, JavaScript, and Firebase to build responsive, user-focused web applications with modern UI/UX principles.',
-    tech: ['React', 'Node.js', 'Firebase', 'HTML', 'CSS', 'JavaScript'],
+    desc: 'Built a business website for a jewelry store client using JavaScript, with a shop, a live gold rate ticker and a contact page.',
+    tech: ['JavaScript', 'HTML', 'CSS'],
     media: (
       <img
         src="/projects/web-dev.png"
-        alt="Web and Interactive Platforms preview"
+        alt="Shahid Jewelers website home page with a dark hero image of a diamond bracelet"
         className="aspect-video w-full rounded-xl object-cover"
         loading="lazy"
         decoding="async"
       />
     ),
+    href: 'https://github.com/Himadxb/Shahid-Jewelers-Website',
+    linkLabel: 'View on GitHub',
+  },
+  {
+    title: 'Minecraft Client Reverse Engineering',
+    subtitle: 'Personal Research',
+    tag: 'Security',
+    tagColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400',
+    icon: Bug,
+    desc: 'Built custom Minecraft clients in Java and C#, and analysed existing ones with debugging and disassembly tools. It gave me hands-on practice with bytecode inspection, binary analysis and how client and server code interact.',
+    tech: ['Java', 'C#', 'Reverse Engineering', 'Debugging'],
+  },
+  {
+    title: 'ChessC+ AI Coach',
+    subtitle: 'Python Desktop App',
+    tag: 'Python',
+    tagColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
+    icon: Gamepad2,
+    desc: 'A local chess app where you play a Stockfish bot with adjustable ELO and get live coaching and post-game analysis. The AI coach runs on a local Ollama model or OpenAI, with rule-based tips as a fallback. Covered by 32 unit tests.',
+    tech: ['Python', 'PyQt6', 'Stockfish', 'Ollama'],
+    href: 'https://github.com/Himadxb/Chess',
+    linkLabel: 'View on GitHub',
+  },
+  {
+    title: 'Songless+ Multiplayer',
+    subtitle: 'Real-time Web Game',
+    tag: 'Web Dev',
+    tagColor: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
+    icon: Music,
+    desc: 'A real-time multiplayer music guessing game with room codes, live player status and chat, and a Web Audio player with progressive clip lengths. Solo mode uses the same unlimited artist picker.',
+    tech: ['Python', 'FastAPI', 'React', 'Web Audio'],
+    href: 'https://songless-virid.vercel.app',
+    linkLabel: 'Open live site',
+  },
+  {
+    title: 'React TypeScript Chess',
+    subtitle: 'Frontend Project',
+    tag: 'Web Dev',
+    tagColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+    icon: Code2,
+    desc: 'A playable chess game built from scratch with full rules including castling, en passant, promotion and checkmate detection. Supports peer-to-peer multiplayer, a Stockfish bot with adjustable difficulty and match review.',
+    tech: ['React', 'TypeScript', 'Tailwind', 'PeerJS'],
+    href: 'https://github.com/Himadxb/React-TypeScript-Chess',
+    linkLabel: 'View on GitHub',
   },
 ];
 
@@ -101,9 +171,9 @@ export const Projects = () => (
       </SectionReveal>
 
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {projects.map(({ title, subtitle, tag, tagColor, icon: Icon, desc, media, tech }) => (
+        {projects.map(({ title, subtitle, tag, tagColor, icon: Icon, desc, media, tech, href, linkLabel }) => (
           <SpotlightCard key={title} className="overflow-hidden flex flex-col">
-            <div className="p-4 pb-0">{media}</div>
+            {media && <div className="p-4 pb-0">{media}</div>}
             <div className="p-6 flex flex-col gap-4 flex-1">
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -128,6 +198,18 @@ export const Projects = () => (
                   </span>
                 ))}
               </div>
+
+              {href && (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand-light transition-colors self-start"
+                >
+                  {linkLabel}
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </SpotlightCard>
         ))}
@@ -148,7 +230,7 @@ export const Projects = () => (
             </div>
 
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-              Checkout the GitHub for more projects and active development work.
+              See my GitHub for more projects and active development work.
             </p>
 
             <motion.a
@@ -159,7 +241,7 @@ export const Projects = () => (
               whileTap={{ scale: 0.99 }}
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-brand-dark transition-colors"
             >
-              Checkout GitHub
+              View GitHub
               <ExternalLink className="w-4 h-4" />
             </motion.a>
           </div>
