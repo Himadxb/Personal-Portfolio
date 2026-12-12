@@ -1,11 +1,12 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
-import { Code2, Cpu, Users } from 'lucide-react';
+import { ShieldCheck, Network, Code2, Users } from 'lucide-react';
 
 const highlights = [
-  { icon: Code2, label: 'Full-Stack Development', value: 'React · Node.js · Firebase' },
-  { icon: Cpu, label: 'Media & Creative Tech', value: 'Media · 3D · Blender' },
-  { icon: Users, label: 'Leadership', value: 'Student Council & REVV Society President' },
+  { icon: ShieldCheck, label: 'Cybersecurity', value: 'Audits · Hardening · Pen Testing · OWASP' },
+  { icon: Network, label: 'Network & DevSecOps', value: '3x Cisco CCNA · Linux · Docker · CI/CD' },
+  { icon: Code2, label: 'Full-Stack Development', value: 'React · TypeScript · Node.js · Python' },
+  { icon: Users, label: 'Leadership', value: 'Student Council President, REVV Society Founder' },
 ];
 
 export const About = () => (
@@ -21,19 +22,16 @@ export const About = () => (
       <div className="grid lg:grid-cols-2 gap-12 items-start">
         <SectionReveal delay={100}>
           <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400 mb-6">
-            Final-year Information Technology student at Curtin University Dubai. Equipped with a
-            strong foundation in coding and driven by a passion for continuous growth.
+            I graduated in August 2026 with a BSc in Information Technology (High Distinction) from Curtin University Dubai. My main focus is cybersecurity, and that is the work I want to do full time.
           </p>
           <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400 mb-6">
-            Recognised as a dependable, team-oriented individual with clear and purposeful
-            communication skills.
+            At CALX I ran security audits and vulnerability assessments, hardened Linux and VPS servers and segmented networks behind firewalls. I also built a full company website and secured it against the OWASP Top 10, including XSS, SQL injection and CSRF.
           </p>
           <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400 mb-6">
-            Currently exploring Master's opportunities in Australia, Germany, and the Netherlands.
+            Next to that I am growing into network engineering, DevOps and DevSecOps. I hold three Cisco CCNA certifications, work with Docker, Git and CI/CD, and automate with Python and Ruby. Full-stack development is the supporting skill that lets me understand how things get built before I try to break them.
           </p>
           <p className="text-lg leading-relaxed text-gray-600 dark:text-gray-400">
-            Diverse interests in music, basketball, cycling and skating help maintain balance,
-            energy and creative inspiration.
+            I also led the Curtin Dubai Student Council for 3,000+ students and founded REVV Society. Outside of tech I enjoy music, basketball, cycling and skating.
           </p>
         </SectionReveal>
 
