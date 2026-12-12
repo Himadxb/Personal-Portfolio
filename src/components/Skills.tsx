@@ -3,44 +3,47 @@ import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
 
 const skills = {
-  Technical: {
+  Cybersecurity: {
     color: 'bg-brand/10 dark:bg-brand/15 text-brand border-brand/20',
     items: [
-      'HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Firebase',
-      'C', 'Python', '3D Printing', 'Blender',
-      'POS Systems', 'NFC Payment Operations', 'CRM',
-      'SEO', 'Web Development', 'Web Design', 'Website Building',
-      'Website Updating', 'Web Analytics', 'Performance Tracking',
-      'Content Management', 'Web Content Writing', 'Web Content Creation',
-      'Microsoft Project', 'Microsoft Office', 'Microsoft Excel', 'Microsoft Word', 'Microsoft PowerPoint',
+      'Penetration Testing', 'Vulnerability Assessment', 'Security Auditing',
+      'Server & Network Hardening', 'OWASP Top 10', 'XSS, SQLi & CSRF Protection',
+      'SSL/TLS & Security Headers', 'Firewall Segmentation', 'Remediation Reporting',
     ],
   },
-  Creative: {
+  'Networking & Systems': {
+    color: 'bg-sky-500/10 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/20',
+    items: [
+      'Cisco IOS', 'Routing & Switching', 'VLANs', 'Firewalls',
+      'Linux', 'Windows Server', 'VPS Administration',
+    ],
+  },
+  'DevOps & Automation': {
+    color: 'bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+    items: [
+      'Docker', 'Git', 'CI/CD', 'Python', 'Ruby', 'Playwright',
+      'AI Automation Workflows', 'MCP Integrations', 'Zapier',
+    ],
+  },
+  Development: {
     color: 'bg-accent/10 dark:bg-accent/15 text-accent border-accent/20',
     items: [
-      'Photography & Videography',
-      'Adobe Premiere Pro', 'CapCut', 'Canva',
-      'UI/UX Design', 'UI', 'UIX',
-      'Content Creation', 'Graphic Design', 'Poster Design',
-      'Reel Creation', 'Video Editing', 'Video Production', 'Event Photography',
-      'Social Media', 'Social Media Marketing', 'Social Media Management', 'Instagram Marketing',
-      'Presentation Design',
+      'TypeScript', 'JavaScript', 'React', 'Node.js', 'C#', 'C', 'SQL',
+      'HTML5', 'CSS3', 'Firebase', 'REST APIs', 'Payment Gateway Integration', 'CRM Integration',
+    ],
+  },
+  'Creative & Office Tools': {
+    color: 'bg-amber-500/10 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/20',
+    items: [
+      'Photography & Videography', 'Adobe Premiere Pro', 'Photoshop', 'CapCut', 'Canva',
+      'Blender', 'Microsoft Office Specialist',
     ],
   },
   'Leadership & Operations': {
-    color: 'bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+    color: 'bg-rose-500/10 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/20',
     items: [
-      'Strategic Planning', 'Collaborative Leadership', 'Conflict Resolution',
-      'Community Engagement', 'Community Building',
-      'Organizational Leadership', 'Logistics Management', 'Budget Management',
-      'Event Planning', 'Event Management', 'Event Coordination', 'Event Organizing', 'Event Staffing',
-      'Volunteer Management', 'Team Leadership', 'Team Management', 'Team Collaboration', 'Team Coordination',
-      'Crowd Control', 'Guideline Enforcement', 'Billing Process',
-      'Project Management',
-      'Leadership', 'Public Speaking',
-      'Communication', 'Problem Solving', 'Analytical Skills', 'Critical Thinking',
-      'Research Skills', 'Time Management', 'Attention to Detail', 'Adaptability',
-      'Deadline Oriented',
+      'Team Leadership', 'Project Management', 'Event Planning', 'Budget Management',
+      'Volunteer Management', 'Public Speaking', 'Stakeholder Communication', 'POS Systems',
     ],
   },
 };
