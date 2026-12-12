@@ -1,10 +1,10 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
-import { MapPin, Phone, Mail, Globe, GitBranch, ArrowUpRight } from 'lucide-react';
+import { Phone, Mail, Globe, GitBranch, ArrowUpRight } from 'lucide-react';
 
 const contactItems = [
-  { icon: MapPin, label: 'Location', value: 'Dubai, UAE', href: undefined },
-  { icon: Phone, label: 'Phone', value: '+971-54-498-8909', href: 'tel:+971544988909' },
+  { icon: Phone, label: 'Phone (UAE)', value: '+971 54 498 8909', href: 'tel:+971544988909' },
+  { icon: Phone, label: 'Phone (Canada)', value: '+1 403 827 4807', href: 'tel:+14038274807' },
   { icon: Mail, label: 'Email', value: 'rajabshahzad101@gmail.com', href: 'mailto:rajabshahzad101@gmail.com' },
 ];
 
@@ -32,7 +32,7 @@ export const Contact = () => (
           <BlurText text="Let's build something together." />
         </h2>
         <p className="text-gray-500 dark:text-gray-400 mb-14 max-w-lg mx-auto">
-          Whether you have a project in mind, a collaboration, just want to talk tech, events or just want to say hi, reach out.
+          I am looking for entry-level roles in cybersecurity, IT support, network and systems administration, DevOps or junior development. If you have a role, a project or just want to talk security, get in touch.
         </p>
       </SectionReveal>
 
@@ -44,7 +44,7 @@ export const Contact = () => (
             {contactItems.map(({ icon: Icon, label, value, href }) => (
               <div key={label} className="flex flex-col items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-brand/10 dark:bg-brand/20 flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-brand" />
+                  <Icon className="w-5 h-5 text-brand" aria-hidden="true" />
                 </div>
                 <p className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500">{label}</p>
                 {href ? (
@@ -78,7 +78,7 @@ export const Contact = () => (
             >
               <Icon className="w-4 h-4" />
               <span>{label}</span>
-              <span className="text-xs text-gray-400 font-mono hidden md:inline">— {display}</span>
+              <span className="text-xs text-gray-400 font-mono hidden md:inline">{display}</span>
               <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
             </a>
           ))}
@@ -88,7 +88,7 @@ export const Contact = () => (
       {/* Footer */}
       <SectionReveal delay={300}>
         <p className="mt-20 text-xs text-gray-300 dark:text-gray-700 font-mono">
-          &copy; {new Date().getFullYear()} Rajab Shahzad — All rights reserved.
+          &copy; {new Date().getFullYear()} Rajab Shahzad. All rights reserved.
         </p>
       </SectionReveal>
     </div>

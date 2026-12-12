@@ -48,7 +48,7 @@ export const Hero = () => {
           className="mb-6 px-4 py-1.5 rounded-full font-mono text-xs tracking-[0.2em] uppercase
                      text-brand/80 bg-brand/10 border border-brand/20"
         >
-          Portfolio 2025
+          IT Graduate 2026
         </motion.div>
 
         {/* Name */}
@@ -63,7 +63,7 @@ export const Hero = () => {
           transition={{ duration: 0.7, delay: 1.0 }}
           className="text-xl md:text-2xl font-semibold gradient-text mb-5"
         >
-          Information Technology &amp; Creative Developer
+          Cybersecurity, Network &amp; DevSecOps
         </motion.p>
 
         {/* Sub-headline */}
@@ -73,8 +73,9 @@ export const Hero = () => {
           transition={{ duration: 0.8, delay: 1.4 }}
           className="text-sm md:text-base text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10"
         >
-          Final-year IT student at Curtin University Dubai&nbsp;&nbsp;·&nbsp;&nbsp;Student Council
-          President&nbsp;&nbsp;·&nbsp;&nbsp;Building at the intersection of technology, media, and people.
+          BSc IT graduate (High Distinction) from Curtin University Dubai. I audit and harden
+          systems, test them for weak spots and build secure software. Three Cisco CCNAs, plus a
+          DevSecOps and full-stack background.
         </motion.p>
 
         {/* CTAs */}

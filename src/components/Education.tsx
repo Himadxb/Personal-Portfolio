@@ -6,22 +6,22 @@ const degrees = [
   {
     degree: 'Bachelor of Information Technology',
     institution: 'Curtin University Dubai',
-    period: '2023 – Present',
-    note: "Currently in final year. Planning for a Master's in Australia, Germany, or the Netherlands.",
+    period: '2023 to Aug 2026',
+    note: 'Graduated August 2026 with High Distinction. Earned three Cisco CCNA certifications and the Microsoft Office Specialist certification along the way.',
     highlight: true,
   },
   {
     degree: 'Foundation Studies (IT Stream)',
     institution: 'Curtin University Dubai',
-    period: '2022 – 2023',
+    period: '2022 to 2023',
     note: 'Completed with High Distinction.',
     highlight: false,
   },
   {
     degree: 'IGCSE',
     institution: 'The Westminster School, Dubai',
-    period: '2020 – 2021',
-    note: '',
+    period: '2020 to 2021',
+    note: 'Completed with High Distinction.',
     highlight: false,
   },
 ];

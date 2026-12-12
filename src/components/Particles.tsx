@@ -82,7 +82,7 @@ export const Particles = ({
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
 
-    // Material — use vertex colors so each particle can have its own color
+    // Material - use vertex colors so each particle can have its own color
     const material = new THREE.PointsMaterial({
       size: particleBaseSize / 1000,
       vertexColors: true,
