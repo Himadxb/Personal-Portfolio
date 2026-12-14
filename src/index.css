@@ -5,6 +5,14 @@
 
 @layer base {
   :root {
+    --brand: 4 120 87; --brand-light: 5 150 105; --brand-dark: 6 95 70;
+    --accent: 161 98 7; --on-brand: 255 255 255;
+  }
+  .dark {
+    --brand: 61 220 151; --brand-light: 110 231 183; --brand-dark: 34 160 106;
+    --accent: 229 181 103; --on-brand: 4 18 12;
+  }
+  :root {
     scroll-behavior: smooth;
   }
   body {
@@ -12,22 +20,22 @@
     font-family: 'Inter', sans-serif;
   }
   .dark body {
-    @apply bg-[#080810] text-gray-100;
+    @apply bg-[#0a0c0f] text-gray-100;
   }
   a:focus-visible,
   button:focus-visible,
   [role='button']:focus-visible,
   [role='tab']:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid #818cf8;
+    outline: 2px solid rgb(var(--brand-light));
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* Glassmorphism card */
+  /* Flat bordered panel */
   .glass-card {
-    @apply bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-gray-200/80 dark:border-white/10 rounded-2xl shadow-lg;
+    @apply bg-white dark:bg-[#0d1014] border border-gray-200 dark:border-white/10 rounded-lg;
   }
 
   /* Glassmorphism nav */
@@ -42,12 +50,12 @@
 
   /* Accent gradient text */
   .gradient-text {
-    @apply bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent;
+    @apply text-brand-light;
   }
 
   /* Skill pill */
   .skill-pill {
-    @apply px-4 py-2 rounded-full text-sm font-medium border backdrop-blur-sm transition-all duration-200 cursor-default hover:scale-105;
+    @apply px-2.5 py-1 rounded text-xs font-mono border cursor-default;
   }
 
   /* Timeline line */
@@ -64,18 +72,7 @@
            transition-all duration-300 hover:border-brand/50 hover:text-brand/60;
   }
 
-  /* Spotlight card wrapper */
-  .spotlight-wrap {
-    @apply relative overflow-hidden rounded-2xl;
-  }
-  .spotlight-wrap::before {
-    content: '';
-    @apply absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none rounded-2xl;
-    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99,102,241,0.12), transparent 60%);
-  }
-  .spotlight-wrap:hover::before {
-    @apply opacity-100;
-  }
+  .spotlight-wrap { @apply relative overflow-hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -99,63 +96,3 @@
 ::-webkit-scrollbar-thumb { @apply bg-brand/40 rounded-full; }
 ::-webkit-scrollbar-thumb:hover { @apply bg-brand/70; }
 
-/* Aurora hero background */
-.aurora-bg {
-  background: linear-gradient(135deg, #080810 0%, #0f0f2a 30%, #0d1a2e 60%, #0a0a14 100%);
-  position: relative;
-  overflow: hidden;
-}
-.aurora-bg::before {
-  content: '';
-  position: absolute;
-  inset: -50%;
-  background: conic-gradient(
-    from 0deg at 30% 40%,
-    rgba(99, 102, 241, 0.15) 0deg,
-    rgba(167, 139, 250, 0.1) 60deg,
-    transparent 120deg,
-    rgba(79, 70, 229, 0.1) 200deg,
-    rgba(99, 102, 241, 0.15) 360deg
-  );
-  animation: spin-slow 12s linear infinite;
-}
-.aurora-bg::after {
-  content: '';
-  position: absolute;
-  inset: -30%;
-  background: conic-gradient(
-    from 180deg at 70% 60%,
-    rgba(167, 139, 250, 0.12) 0deg,
-    transparent 80deg,
-    rgba(99, 102, 241, 0.1) 160deg,
-    rgba(129, 140, 248, 0.08) 240deg,
-    transparent 320deg
-  );
-  animation: spin-slow 18s linear infinite reverse;
-}
-
-/* Light mode aurora */
-.light .aurora-bg,
-:root:not(.dark) .aurora-bg {
-  background: linear-gradient(135deg, #f8f8ff 0%, #eff0ff 30%, #e8eeff 60%, #f3f4ff 100%);
-}
-:root:not(.dark) .aurora-bg::before {
-  background: conic-gradient(
-    from 0deg at 30% 40%,
-    rgba(99, 102, 241, 0.06) 0deg,
-    rgba(167, 139, 250, 0.04) 60deg,
-    transparent 120deg,
-    rgba(79, 70, 229, 0.04) 200deg,
-    rgba(99, 102, 241, 0.06) 360deg
-  );
-}
-:root:not(.dark) .aurora-bg::after {
-  background: conic-gradient(
-    from 180deg at 70% 60%,
-    rgba(167, 139, 250, 0.05) 0deg,
-    transparent 80deg,
-    rgba(99, 102, 241, 0.04) 160deg,
-    rgba(129, 140, 248, 0.03) 240deg,
-    transparent 320deg
-  );
-}

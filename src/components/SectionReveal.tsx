@@ -30,12 +30,9 @@ export const SectionBadge = ({ label, className }: SectionBadgeProps) => (
     whileInView={{ opacity: 1, scale: 1 }}
     viewport={{ once: true }}
     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-    className={cn(
-      'inline-block mb-4 px-3 py-1 rounded-full text-xs font-mono font-medium tracking-widest uppercase',
-      'bg-brand/10 dark:bg-brand/20 text-brand border border-brand/20',
-      className
-    )}
+    className={cn('mb-3 text-xs font-mono tracking-widest uppercase text-brand', className)}
   >
+    <span aria-hidden="true" className="text-gray-400 dark:text-gray-600 mr-1.5">//</span>
     {label}
   </motion.div>
 );

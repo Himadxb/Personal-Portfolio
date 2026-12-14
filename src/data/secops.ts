@@ -263,7 +263,7 @@ export interface GraphEdge {
 
 export const nodeMeta: Record<NodeKind, { label: string; color: string }> = {
   start: { label: 'Scope', color: '#94a3b8' },
-  recon: { label: 'Recon', color: '#6366f1' },
+  recon: { label: 'Recon', color: '#3ddc97' },
   fact: { label: 'Fact', color: '#f59e0b' },
   finding: { label: 'Finding', color: '#ef4444' },
   proof: { label: 'Proof', color: '#a855f7' },
@@ -271,7 +271,7 @@ export const nodeMeta: Record<NodeKind, { label: string; color: string }> = {
 };
 
 export const edgeMeta: Record<GraphEdge['type'], string> = {
-  spawns: '#6366f1',
+  spawns: '#3ddc97',
   yields: '#f59e0b',
   proves: '#ef4444',
   closes: '#10b981',

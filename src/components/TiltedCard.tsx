@@ -8,7 +8,7 @@ interface TiltedCardProps {
   tiltStrength?: number;
 }
 
-export const TiltedCard = ({ children, className, tiltStrength = 10 }: TiltedCardProps) => {
+export const TiltedCard = ({ children, className, tiltStrength = 0 }: TiltedCardProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
@@ -30,7 +30,7 @@ export const TiltedCard = ({ children, className, tiltStrength = 10 }: TiltedCar
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       style={{
         transform: isHovered
-          ? `perspective(800px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg) scale3d(1.02, 1.02, 1.02)`
+          ? `perspective(800px) rotateX(${tilt.y}deg) rotateY(${tilt.x}deg) scale3d(1, 1, 1)`
           : 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)',
         transition: isHovered ? 'transform 0.1s ease' : 'transform 0.4s ease',
       }}

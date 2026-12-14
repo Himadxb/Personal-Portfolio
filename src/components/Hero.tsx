@@ -37,7 +37,7 @@ const Terminal = () => {
   }, [shown, reduce]);
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#0b0b14]/90 backdrop-blur-xl shadow-2xl shadow-brand/10 overflow-hidden text-left">
+    <div className="rounded-2xl border border-white/10 bg-[#0d1014]/90 backdrop-blur-xl shadow-2xl shadow-brand/10 overflow-hidden text-left">
       <div className="flex items-center gap-2 px-4 h-9 border-b border-white/10">
         <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
         <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
@@ -65,7 +65,7 @@ export const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-[#080810]"
+      className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-[#0a0c0f]"
     >
       {!reduce && (
         <div className="absolute inset-0 z-0" aria-hidden="true">
@@ -74,7 +74,7 @@ export const Hero = () => {
               particleCount={160}
               particleSpread={10}
               speed={0.08}
-              particleColors={['#6366f1', '#a78bfa', '#34d399']}
+              particleColors={['#3ddc97', '#7dd3fc', '#34d399']}
               moveParticlesOnHover={false}
               particleHoverFactor={1}
               alphaParticles={false}
@@ -147,8 +147,8 @@ export const Hero = () => {
           >
             <button
               onClick={() => scrollTo('lab')}
-              className="px-7 py-3 rounded-xl bg-brand hover:bg-brand-dark text-white font-semibold
-                         shadow-lg shadow-brand/25 hover:-translate-y-0.5 transition-all duration-200"
+              className="px-7 py-3 rounded-md bg-brand hover:bg-brand-dark text-onbrand font-semibold
+                         hover:-translate-y-0.5 transition-all duration-200"
             >
               Open the Security Lab
             </button>

@@ -9,11 +9,12 @@ export default {
     extend: {
       colors: {
         brand: {
-          DEFAULT: '#6366f1',
-          light: '#818cf8',
-          dark: '#4f46e5',
+          DEFAULT: 'rgb(var(--brand) / <alpha-value>)',
+          light: 'rgb(var(--brand-light) / <alpha-value>)',
+          dark: 'rgb(var(--brand-dark) / <alpha-value>)',
         },
-        accent: '#a78bfa',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        onbrand: 'rgb(var(--on-brand) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],

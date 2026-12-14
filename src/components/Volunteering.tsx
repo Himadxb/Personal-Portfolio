@@ -1,5 +1,4 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
-import { BlurText } from './BlurText';
 import { HandHeart } from 'lucide-react';
 
 const volunteering = [
@@ -100,12 +99,12 @@ const volunteering = [
 ];
 
 export const Volunteering = () => (
-  <section id="volunteering" className="py-24 px-4 md:px-8 bg-white dark:bg-[#080810]">
+  <section id="volunteering" className="py-24 px-4 md:px-8 bg-white dark:bg-[#0a0c0f]">
     <div className="max-w-6xl mx-auto">
       <SectionReveal>
         <SectionBadge label="Volunteering" />
         <h2 className="section-heading text-gray-900 dark:text-white mb-4">
-          <BlurText text="Community Contributions" />
+          Community Contributions
         </h2>
         <p className="text-gray-500 dark:text-gray-400 mb-12 max-w-3xl">
           Hands-on contributions across major events in logistics, registration technology, show operations, media support, and attendee experience.
@@ -115,7 +114,7 @@ export const Volunteering = () => (
       <div className="grid md:grid-cols-2 gap-6">
         {volunteering.map(({ role, org, period, event, summary }, i) => (
           <SectionReveal key={`${role}-${event}`} delay={i * 80}>
-            <div className="glass-card p-6 h-full border border-gray-200/60 dark:border-white/10 hover:-translate-y-1 transition-transform duration-200">
+            <div className="glass-card p-6 h-full border border-gray-200/60 dark:border-white/10 transition-transform duration-200">
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-9 h-9 rounded-lg bg-brand/10 dark:bg-brand/20 flex items-center justify-center">

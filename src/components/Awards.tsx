@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { SectionReveal, SectionBadge } from './SectionReveal';
-import { BlurText } from './BlurText';
 import { Award } from 'lucide-react';
 
 const awards = [
@@ -50,9 +49,9 @@ const awards = [
     issuer: 'Curtin University',
     date: 'Issued Nov 2024',
     credentialId: 'Credential ID: 67ec848de527ff56d91b684a',
-    color: 'text-indigo-500',
-    bg: 'bg-indigo-500/10 dark:bg-indigo-500/20',
-    border: 'border-indigo-500/20',
+    color: 'text-brand',
+    bg: 'bg-brand/10 dark:bg-brand/20',
+    border: 'border-brand/20',
   },
   {
     title: 'Curtin Volunteers! Dubai - 2023',
@@ -75,12 +74,12 @@ const awards = [
 ];
 
 export const Awards = () => (
-  <section id="awards" className="py-24 px-4 md:px-8 bg-white dark:bg-[#080810]">
+  <section id="awards" className="py-24 px-4 md:px-8 bg-white dark:bg-[#0a0c0f]">
     <div className="max-w-6xl mx-auto">
       <SectionReveal>
         <SectionBadge label="Awards & Certifications" />
         <h2 className="section-heading text-gray-900 dark:text-white mb-12">
-          <BlurText text="Recognition" />
+          Recognition
         </h2>
       </SectionReveal>
 
@@ -92,7 +91,7 @@ export const Awards = () => (
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.55, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className={`glass-card p-6 flex flex-col gap-4 border ${border} hover:-translate-y-1 transition-transform duration-200`}
+            className={`glass-card p-6 flex flex-col gap-4 border ${border} transition-transform duration-200`}
           >
             <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${bg}`}>
               <Award className={`w-6 h-6 ${color}`} />

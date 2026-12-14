@@ -1,5 +1,4 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
-import { BlurText } from './BlurText';
 import { GraduationCap } from 'lucide-react';
 
 const degrees = [
@@ -27,12 +26,12 @@ const degrees = [
 ];
 
 export const Education = () => (
-  <section id="education" className="py-24 px-4 md:px-8 bg-white dark:bg-[#080810]">
+  <section id="education" className="py-24 px-4 md:px-8 bg-white dark:bg-[#0a0c0f]">
     <div className="max-w-6xl mx-auto">
       <SectionReveal>
         <SectionBadge label="Education" />
         <h2 className="section-heading text-gray-900 dark:text-white mb-12">
-          <BlurText text="Academic Background" />
+          Academic Background
         </h2>
       </SectionReveal>
 
@@ -46,7 +45,7 @@ export const Education = () => (
               <div className="sm:pl-16 relative">
                 {/* Timeline dot */}
                 <div className={`absolute left-4 top-6 w-5 h-5 rounded-full border-2 border-brand hidden sm:flex items-center justify-center
-                  ${highlight ? 'bg-brand' : 'bg-white dark:bg-[#080810]'}`}>
+                  ${highlight ? 'bg-brand' : 'bg-white dark:bg-[#0a0c0f]'}`}>
                   {highlight && <div className="w-2 h-2 rounded-full bg-white" />}
                 </div>
 

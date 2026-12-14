@@ -5,7 +5,6 @@ import {
   CircleCheck, CircleAlert, RefreshCw, Lock, Info, X,
 } from 'lucide-react';
 import { SectionReveal, SectionBadge } from './SectionReveal';
-import { BlurText } from './BlurText';
 import { cn } from '../lib/utils';
 import {
   findings, severityMeta, statusMeta, graphNodes, graphEdges, nodeMeta, edgeMeta,
@@ -147,7 +146,7 @@ const Findings = () => {
               aria-pressed={sev === s}
               className={cn('px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors',
                 sev === s
-                  ? 'bg-brand text-white border-brand'
+                  ? 'bg-brand text-onbrand border-brand'
                   : 'border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5')}
             >
               {s === 'all' ? 'All' : severityMeta[s].label}
@@ -256,7 +255,7 @@ const AttackGraph = () => {
         ))}
       </div>
 
-      <div className={cn(panel, 'overflow-x-auto bg-[radial-gradient(circle,rgba(99,102,241,0.12)_1px,transparent_1px)] [background-size:18px_18px]')}>
+      <div className={cn(panel, 'overflow-x-auto bg-[radial-gradient(circle,rgba(61,220,151,0.10)_1px,transparent_1px)] [background-size:18px_18px]')}>
         <svg viewBox="0 0 1000 400" className="min-w-[760px] w-full h-auto" role="group" aria-label="Attack path graph. Select a node to see details.">
           <defs>
             {Object.entries(edgeMeta).map(([k, c]) => (
@@ -345,7 +344,7 @@ const Hardening = () => {
           {(['before', 'after'] as const).map((v) => (
             <button key={v} onClick={() => setView(v)} aria-pressed={view === v}
                     className={cn('px-4 py-1.5 rounded-md text-xs font-semibold capitalize transition-colors',
-                      view === v ? 'bg-brand text-white' : 'text-gray-600 dark:text-gray-300')}>
+                      view === v ? 'bg-brand text-onbrand' : 'text-gray-600 dark:text-gray-300')}>
               {v}
             </button>
           ))}
@@ -513,12 +512,12 @@ export const SecOpsDashboard = () => {
   };
 
   return (
-    <section id="lab" className="py-24 px-4 md:px-8 bg-white dark:bg-[#080810]" aria-labelledby="lab-heading">
+    <section id="lab" className="py-24 px-4 md:px-8 bg-white dark:bg-[#0a0c0f]" aria-labelledby="lab-heading">
       <div className="max-w-7xl mx-auto">
         <SectionReveal>
           <SectionBadge label="Security Lab" />
           <h2 id="lab-heading" className="section-heading text-gray-900 dark:text-white mb-4">
-            <BlurText text="How I run an engagement" />
+            How I run an engagement
           </h2>
           <p className="text-gray-600 dark:text-gray-400 max-w-3xl mb-10 leading-relaxed">
             An interactive console showing my workflow from scope to retest: every finding is tied to the evidence

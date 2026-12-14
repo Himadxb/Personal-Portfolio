@@ -1,7 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SectionReveal, SectionBadge } from './SectionReveal';
-import { BlurText } from './BlurText';
 import { TiltedCard } from './TiltedCard';
 import { ImageIcon, VideoIcon, CalendarDays, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -380,12 +379,12 @@ const events = [
 ];
 
 export const Events = () => (
-  <section id="events" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0a0a14]">
+  <section id="events" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0d1014]">
     <div className="max-w-6xl mx-auto">
       <SectionReveal>
         <SectionBadge label="Events & Leadership" />
         <h2 className="section-heading text-gray-900 dark:text-white mb-4">
-          <BlurText text="Community and Culture" />
+          Community and Culture
         </h2>
         <p className="text-gray-500 dark:text-gray-400 mb-12 max-w-xl">
           A track record of executing memorable experiences, from international motorsport events

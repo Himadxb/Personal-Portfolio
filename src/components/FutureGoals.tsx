@@ -1,85 +1,66 @@
-import { motion } from 'framer-motion';
-import { SectionReveal, SectionBadge } from './SectionReveal';
-import { BlurText } from './BlurText';
-import { ShieldCheck, Zap, ArrowRight } from 'lucide-react';
+﻿import { SectionReveal, SectionBadge } from './SectionReveal';
+import { ShieldCheck, Network, Search, Workflow, GraduationCap, Zap } from 'lucide-react';
 
-const goals = [
+const roles = [
+  { icon: Search, title: 'Security / SOC Analyst', note: 'Monitoring, triage, vulnerability assessment' },
+  { icon: ShieldCheck, title: 'Junior Penetration Tester', note: 'Web and network testing with evidence-based reports' },
+  { icon: Network, title: 'Network & Systems Administrator', note: 'CCNA-level routing, switching, hardening' },
+  { icon: Workflow, title: 'DevSecOps / Security Engineer', note: 'Secure builds, automation, CI/CD' },
+];
+
+const later = [
   {
-    icon: ShieldCheck,
+    icon: GraduationCap,
     title: 'Masters in Cyber Security',
-    tag: 'Academic',
-    tagColor: 'bg-brand/10 text-brand border-brand/20',
-    iconBg: 'bg-brand/10 dark:bg-brand/20',
-    iconColor: 'text-brand',
-    accentColor: 'from-brand/5 to-transparent',
-    desc: 'Pursuing a postgraduate specialisation in Cyber Security to deepen expertise in threat intelligence, network defence, and secure systems design. The goal is to bridge creative technology with enterprise-grade security architecture.',
-    status: 'Pursuing',
+    desc: 'Planning a postgraduate specialisation in threat intelligence, network defence and secure systems design.',
   },
   {
     icon: Zap,
     title: 'RevvFest UAE',
-    tag: 'Major Event',
-    tagColor: 'bg-accent/10 text-accent border-accent/20',
-    iconBg: 'bg-accent/10 dark:bg-accent/20',
-    iconColor: 'text-accent',
-    accentColor: 'from-accent/5 to-transparent',
-    desc: 'Planning a flagship, large-scale automotive event across the UAE. RevvFest is designed to unite students, enthusiasts, exhibitors, and sponsors under one roof, celebrating car culture and establishing a premier annual platform for the regional automotive community.',
-    status: 'In Planning',
+    desc: 'Planning a flagship automotive event for students, enthusiasts, exhibitors and sponsors.',
   },
 ];
 
 export const FutureGoals = () => (
-  <section id="goals" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0a0a14]">
-    <div className="max-w-6xl mx-auto">
+  <section id="goals" className="py-20 px-4 md:px-8 bg-white dark:bg-[#0a0c0f]">
+    <div className="max-w-5xl mx-auto">
       <SectionReveal>
-        <SectionBadge label="What's Next" />
-        <h2 className="section-heading text-gray-900 dark:text-white mb-4">
-          <BlurText text="Future Goals" />
-        </h2>
-        <p className="text-gray-500 dark:text-gray-400 mb-12 max-w-xl">
-          The next chapter. Where technology meets ambition.
+        <SectionBadge label="Seeking" />
+        <h2 className="section-heading text-gray-900 dark:text-white mb-3">What I'm looking for</h2>
+        <p className="text-gray-600 dark:text-gray-400 mb-10 max-w-2xl">
+          Graduate, junior and entry-level roles in IT and cybersecurity where I can test, harden and defend real systems.
+          Open to full-time, internship and contract work.
         </p>
       </SectionReveal>
 
-      <div className="grid md:grid-cols-2 gap-6">
-        {goals.map(({ icon: Icon, title, tag, tagColor, iconBg, iconColor, accentColor, desc, status }, i) => (
-          <motion.div
-            key={title}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.6, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-card p-8 md:p-10 flex flex-col gap-6 relative overflow-hidden hover:-translate-y-1 transition-transform duration-200"
-          >
-            {/* Background gradient accent */}
-            <div className={`absolute top-0 right-0 w-48 h-48 rounded-full bg-gradient-to-br ${accentColor} blur-3xl pointer-events-none`} />
-
-            <div className="flex items-start justify-between gap-4 relative z-10">
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 ${iconBg}`}>
-                <Icon className={`w-7 h-7 ${iconColor}`} />
+      <SectionReveal>
+        <ul className="grid sm:grid-cols-2 gap-4 mb-14">
+          {roles.map(({ icon: Icon, title, note }) => (
+            <li key={title} className="glass-card p-5 flex gap-4">
+              <Icon className="w-5 h-5 text-brand flex-shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">{title}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{note}</p>
               </div>
-              <div className="flex flex-col items-end gap-2">
-                <span className={`text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-full border ${tagColor}`}>
-                  {tag}
-                </span>
-                <span className="text-[10px] font-mono text-gray-400 dark:text-gray-500 uppercase tracking-widest">
-                  {status}
-                </span>
+            </li>
+          ))}
+        </ul>
+      </SectionReveal>
+
+      <SectionReveal>
+        <p className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4">Longer term</p>
+        <div className="grid md:grid-cols-2 gap-4">
+          {later.map(({ icon: Icon, title, desc }) => (
+            <div key={title} className="flex gap-4 border-l-2 border-brand/50 pl-4 py-1">
+              <Icon className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <h3 className="font-semibold text-gray-900 dark:text-white">{title}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{desc}</p>
               </div>
             </div>
-
-            <div className="relative z-10 flex-1">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">{title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed">{desc}</p>
-            </div>
-
-            <div className="relative z-10 flex items-center gap-2 text-xs font-mono text-gray-400 dark:text-gray-600">
-              <ArrowRight className="w-3.5 h-3.5" />
-              <span>More details coming soon</span>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </SectionReveal>
     </div>
   </section>
 );

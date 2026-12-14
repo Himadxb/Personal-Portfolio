@@ -1,5 +1,4 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
-import { BlurText } from './BlurText';
 import { Phone, MessageSquare, Globe, GitBranch, ArrowUpRight } from 'lucide-react';
 
 const contactItems = [
@@ -24,12 +23,12 @@ const socials = [
 ];
 
 export const Contact = () => (
-  <section id="contact" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0a0a14]">
+  <section id="contact" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0d1014]">
     <div className="max-w-4xl mx-auto text-center">
       <SectionReveal>
         <SectionBadge label="Contact" />
         <h2 className="section-heading text-gray-900 dark:text-white mb-4">
-          <BlurText text="Let's build something together." />
+          Let's build something together.
         </h2>
         <p className="text-gray-500 dark:text-gray-400 mb-14 max-w-lg mx-auto">
           I am looking for entry-level roles in cybersecurity, IT support, network and systems administration, DevOps or junior development. If you have a role, a project or just want to talk security, get in touch.
@@ -75,7 +74,7 @@ export const Contact = () => (
               rel="noopener noreferrer"
               className="flex items-center gap-3 px-6 py-3 rounded-xl glass-card text-sm font-medium
                          text-gray-700 dark:text-gray-300 hover:text-brand dark:hover:text-brand
-                         hover:-translate-y-1 transition-all duration-200 group w-full sm:w-auto justify-center"
+                         transition-all duration-200 group w-full sm:w-auto justify-center"
             >
               <Icon className="w-4 h-4" />
               <span>{label}</span>

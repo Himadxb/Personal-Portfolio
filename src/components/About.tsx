@@ -1,5 +1,4 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
-import { BlurText } from './BlurText';
 import { ShieldCheck, Network, Code2, Users } from 'lucide-react';
 
 const highlights = [
@@ -10,12 +9,12 @@ const highlights = [
 ];
 
 export const About = () => (
-  <section id="about" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0a0a14]">
+  <section id="about" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0d1014]">
     <div className="max-w-6xl mx-auto">
       <SectionReveal>
         <SectionBadge label="About Me" />
         <h2 className="section-heading text-gray-900 dark:text-white mb-12">
-          <BlurText text="Who I Am" />
+          Who I Am
         </h2>
       </SectionReveal>
 
@@ -38,7 +37,7 @@ export const About = () => (
         <div className="flex flex-col gap-4">
           {highlights.map(({ icon: Icon, label, value }, i) => (
             <SectionReveal key={label} delay={200 + i * 120}>
-              <div className="glass-card p-5 flex items-center gap-5 hover:-translate-y-1 transition-transform duration-200">
+              <div className="glass-card p-5 flex items-center gap-5 transition-transform duration-200">
                 <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-brand/10 dark:bg-brand/20 flex items-center justify-center">
                   <Icon className="w-6 h-6 text-brand" />
                 </div>
