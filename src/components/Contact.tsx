@@ -1,11 +1,11 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { BlurText } from './BlurText';
-import { Phone, Mail, Globe, GitBranch, ArrowUpRight } from 'lucide-react';
+import { Phone, MessageSquare, Globe, GitBranch, ArrowUpRight } from 'lucide-react';
 
 const contactItems = [
   { icon: Phone, label: 'Phone (UAE)', value: '+971 54 498 8909', href: 'tel:+971544988909' },
   { icon: Phone, label: 'Phone (Canada)', value: '+1 403 827 4807', href: 'tel:+14038274807' },
-  { icon: Mail, label: 'Email', value: 'rajabshahzad101@gmail.com', href: 'mailto:rajabshahzad101@gmail.com' },
+  { icon: MessageSquare, label: 'Message', value: 'Message me on LinkedIn', href: 'https://www.linkedin.com/in/rajab-shahzad/' },
 ];
 
 const socials = [
@@ -50,6 +50,7 @@ export const Contact = () => (
                 {href ? (
                   <a
                     href={href}
+                    {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-brand dark:hover:text-brand transition-colors"
                   >
                     {value}
@@ -87,8 +88,8 @@ export const Contact = () => (
 
       {/* Footer */}
       <SectionReveal delay={300}>
-        <p className="mt-20 text-xs text-gray-300 dark:text-gray-700 font-mono">
-          &copy; {new Date().getFullYear()} Rajab Shahzad. All rights reserved.
+        <p className="mt-20 text-xs text-gray-500 font-mono">
+          &copy; {new Date().getFullYear()} Rajab Shahzad · Built with React and TypeScript · Served with HSTS, CSP and strict security headers
         </p>
       </SectionReveal>
     </div>

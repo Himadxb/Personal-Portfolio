@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -16,7 +15,10 @@
     @apply bg-[#080810] text-gray-100;
   }
   a:focus-visible,
-  button:focus-visible {
+  button:focus-visible,
+  [role='button']:focus-visible,
+  [role='tab']:focus-visible,
+  [tabindex]:focus-visible {
     outline: 2px solid #818cf8;
     outline-offset: 2px;
   }
@@ -73,6 +75,15 @@
   }
   .spotlight-wrap:hover::before {
     @apply opacity-100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

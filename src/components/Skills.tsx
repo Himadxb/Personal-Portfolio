@@ -11,6 +11,13 @@ const skills = {
       'SSL/TLS & Security Headers', 'Firewall Segmentation', 'Remediation Reporting',
     ],
   },
+  'Security Tooling': {
+    color: 'bg-red-500/10 dark:bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/20',
+    items: [
+      'Nmap', 'Burp Suite', 'Wireshark', 'Cisco Packet Tracer', 'OpenSSL',
+      'fail2ban', 'ufw / iptables', 'SSH Key Management', 'curl & HTTP Analysis',
+    ],
+  },
   'Networking & Systems': {
     color: 'bg-sky-500/10 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/20',
     items: [

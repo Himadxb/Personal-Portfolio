@@ -6,6 +6,7 @@ import { Education } from './components/Education';
 import { Experience } from './components/Experience';
 import { Volunteering } from './components/Volunteering';
 import { Skills } from './components/Skills';
+import { SecOpsDashboard } from './components/SecOpsDashboard';
 import { Projects } from './components/Projects';
 import { Events } from './components/Events';
 import { Awards } from './components/Awards';
@@ -16,17 +17,18 @@ function App() {
   return (
     <ThemeProvider>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <About />
         <Skills />
-        <Education />
+        <SecOpsDashboard />
         <Experience />
-        <Volunteering />
         <Projects />
+        <Awards />
+        <Education />
+        <Volunteering />
         <Events />
         <FutureGoals />
-        <Awards />
         <Contact />
       </main>
     </ThemeProvider>

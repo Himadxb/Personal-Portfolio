@@ -9,7 +9,7 @@ import { motion } from 'framer-motion';
 const YouTubeEmbed = ({ videoId, title }: { videoId: string; title: string }) => (
   <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
     <iframe
-      src={`https://www.youtube.com/embed/${videoId}`}
+      src={`https://www.youtube-nocookie.com/embed/${videoId}`}
       title={title}
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowFullScreen
