@@ -74,6 +74,20 @@ const RcrpShot = () => (
 
 const projects: Project[] = [
   {
+    title: 'Home SOC Casebook',
+    subtitle: 'Windows event analysis, Wazuh fixture test, log-classifier research',
+    tag: 'Featured · Security',
+    tagColor: 'bg-brand/10 text-brand',
+    icon: ShieldCheck,
+    featured: true,
+    desc: 'A casebook from my personal SOC lab: aggregated real Windows event data (14 days, 173 records), a controlled Wazuh test on a normalized JSON fixture, and independent Apache log research. It reports measurement limits and makes no claim of live monitoring or a cloud deployment.',
+    tech: ['Windows Event Logs', 'Wazuh', 'Detection', 'Python'],
+    links: [
+      { href: 'https://h4h7uxec7yyyxca30gwj8ofld7.mausbot.page/', label: 'Open the casebook' },
+      { href: '#research', label: 'Read the research notes' },
+    ],
+  },
+  {
     title: 'Real Content Real People',
     subtitle: 'Company website, built from scratch',
     tag: 'Featured · Live',
@@ -215,12 +229,11 @@ export const Projects = () => (
                     <a
                       key={href}
                       href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand-light transition-colors"
                     >
                       {label}
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      {!href.startsWith('#') && <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />}
                     </a>
                   ))}
                 </div>

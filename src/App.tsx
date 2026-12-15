@@ -7,6 +7,7 @@ import { Experience } from './components/Experience';
 import { Volunteering } from './components/Volunteering';
 import { Skills } from './components/Skills';
 import { SecOpsDashboard } from './components/SecOpsDashboard';
+import { Research } from './components/Research';
 import { Projects } from './components/Projects';
 import { Events } from './components/Events';
 import { Awards } from './components/Awards';
@@ -22,6 +23,7 @@ function App() {
         <About />
         <Skills />
         <SecOpsDashboard />
+        <Research />
         <Experience />
         <Projects />
         <Awards />
