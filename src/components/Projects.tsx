@@ -83,7 +83,7 @@ const projects: Project[] = [
     desc: 'A casebook from my personal SOC lab: aggregated real Windows event data (14 days, 173 records), a controlled Wazuh test on a normalized JSON fixture, and independent Apache log research. It reports measurement limits and makes no claim of live monitoring or a cloud deployment.',
     tech: ['Windows Event Logs', 'Wazuh', 'Detection', 'Python'],
     links: [
-      { href: 'https://h4h7uxec7yyyxca30gwj8ofld7.mausbot.page/', label: 'Open the casebook' },
+      { href: '/casebook.html', label: 'Open the casebook' },
       { href: '#research', label: 'Read the research notes' },
     ],
   },

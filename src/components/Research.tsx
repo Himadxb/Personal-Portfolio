@@ -1,7 +1,7 @@
 import { SectionReveal, SectionBadge } from './SectionReveal';
 import { ExternalLink } from 'lucide-react';
 
-const CASEBOOK = 'https://h4h7uxec7yyyxca30gwj8ofld7.mausbot.page/';
+const CASEBOOK = '/casebook.html';
 
 interface Article {
   id: string;
@@ -40,7 +40,7 @@ const articles: Article[] = [
         paras: [
           'I would keep all six records and open three candidate reviews. I would leave the cause unresolved. Windows can write the record during the next startup, so the difference between the two timestamps cannot tell me how long the machine was down.',
           'The same window contained 20 selected Service Control Manager records. Only two were within five minutes either side of the recorded restarts. Grouping the remaining 18 into those cases would hide potentially unrelated service problems.',
-          'The dashboard lets you change the pairing window and inspect the daily totals. It uses aggregates only. The separate Wazuh check uses a normalized JSON fixture and makes no claim about continuous monitoring of this endpoint.',
+          'The casebook compares all four pairing windows and summarizes the 14-day totals. It uses aggregates only. The separate Wazuh check uses a normalized JSON fixture and makes no claim about continuous monitoring of this endpoint.',
         ],
       },
     ],
