@@ -5,11 +5,11 @@ import { useTheme } from '../context/ThemeContext';
 import { cn } from '../lib/utils';
 
 const NAV_LINKS = [
+  { label: 'Experience', href: '#experience' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Security Lab', href: '#lab' },
   { label: 'Research', href: '#research' },
-  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Certifications', href: '#awards' },
   { label: 'Education', href: '#education' },
@@ -21,13 +21,11 @@ const SECTION_IDS = ['home', ...NAV_LINKS.map((l) => l.href.slice(1))];
 
 export const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('#home');
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20);
       // Highlight the last section whose top has passed under the nav bar.
       let current = 'home';
       for (const id of SECTION_IDS) {
@@ -71,7 +69,7 @@ export const Navbar = () => {
       <header
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-          scrolled || menuOpen ? 'glass-nav shadow-lg shadow-black/10 dark:shadow-black/30' : 'bg-transparent'
+          'glass-nav'
         )}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16">
@@ -79,22 +77,22 @@ export const Navbar = () => {
             onClick={() => handleNavClick('#home')}
             aria-label="Back to top"
             className={cn(
-              'font-mono font-bold text-lg tracking-tight hover:opacity-80 transition-opacity',
-              scrolled ? 'text-brand' : 'text-white'
+              'font-serif font-semibold text-xl tracking-tight hover:opacity-80 transition-opacity',
+              'text-brand'
             )}
           >
-            <span className="text-brand">~/</span>rajab
+            Rajab Shahzad
           </button>
 
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-0.5">
-            {NAV_LINKS.map(({ label, href }) => (
+            {NAV_LINKS.filter(l => ["#experience", "#lab", "#research", "#projects", "#contact"].includes(l.href)).map(({ label, href }) => (
               <button
                 key={href}
                 onClick={() => handleNavClick(href)}
                 aria-current={active === href ? 'true' : undefined}
                 className={cn(
                   'px-2.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200',
-                  !scrolled && active !== href ? 'text-gray-300 hover:text-white hover:bg-white/5' : linkCls(href)
+                  linkCls(href)
                 )}
               >
                 {label}
@@ -107,10 +105,8 @@ export const Navbar = () => {
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               className={cn(
-                'p-2 rounded-lg transition-all duration-200',
-                scrolled
-                  ? 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
-                  : 'text-gray-300 hover:text-white hover:bg-white/10'
+                'p-3 rounded-lg transition-all duration-200',
+                'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
               )}
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -122,10 +118,8 @@ export const Navbar = () => {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
               className={cn(
-                'lg:hidden p-2 rounded-lg transition-all duration-200',
-                scrolled || menuOpen
-                  ? 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10'
-                  : 'text-gray-200 hover:bg-white/10'
+                'p-3 rounded-lg transition-all duration-200',
+                'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10'
               )}
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -137,14 +131,14 @@ export const Navbar = () => {
           {menuOpen && (
             <motion.nav
               id="mobile-nav"
-              aria-label="Mobile"
+              aria-label="All sections"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="lg:hidden glass-nav border-t border-gray-200/60 dark:border-white/10 overflow-hidden"
+              className="glass-nav border-t border-gray-200/60 dark:border-white/10 overflow-hidden"
             >
-              <div className="px-4 py-3 grid grid-cols-2 gap-1">
+              <div className="max-w-3xl mx-auto max-h-[75dvh] overflow-y-auto px-4 py-3 grid grid-cols-2 gap-1">
                 {NAV_LINKS.map(({ label, href }) => (
                   <button
                     key={href}

@@ -12,23 +12,20 @@ const ThemeContext = createContext<ThemeContextValue>({
   toggleTheme: () => {},
 });
 
+declare global {
+  interface Window { togglePortfolioTheme: () => void }
+}
+
+const readTheme = (): Theme => document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem('portfolio-theme') as Theme | null) ?? 'dark',
-  );
-
+  const [theme, setTheme] = useState(readTheme);
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark';
-      document.documentElement.classList.toggle('dark', next === 'dark');
-      localStorage.setItem('portfolio-theme', next);
-      return next;
-    });
-  };
+    const sync = () => setTheme(readTheme());
+    window.addEventListener('portfolio-theme', sync);
+    return () => window.removeEventListener('portfolio-theme', sync);
+  }, []);
+  const toggleTheme = window.togglePortfolioTheme;
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

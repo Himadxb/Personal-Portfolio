@@ -12,7 +12,18 @@ table{width:100%;border-collapse:collapse;font-size:clamp(.85rem,3vw,1rem)}
 th,td{text-align:right;padding:.8rem .35rem;border-bottom:1px solid #374253}th:first-child,td:first-child{text-align:left}
 aside{padding:1rem;background:#162327;border-left:3px solid #85decf;margin:1.5rem 0}
 footer{font-size:.9rem}
+html{color-scheme:light;--paper:#faf8f2;--ink:#26241f;--accent:#903c20;--line:#cec9bf}
+html.dark{color-scheme:dark;--paper:#201f1c;--ink:#f4efe4;--accent:#ffb38f;--line:#545049}
+body{background:var(--paper);color:var(--ink)}
+h1,h2,strong,th{color:inherit}h1,h2{font-family:Georgia,serif;font-weight:400}
+a,small,button{color:var(--accent)}
+section,footer,th,td,aside{border-color:var(--line)}
+aside{background:transparent;border-color:var(--accent)}
+button{float:right;background:none;border:1px solid var(--line);padding:.6rem;cursor:pointer}
+@media(max-width:440px){button{float:none;display:block;margin-bottom:1rem}}
 </style>
+<script src="/theme.js"></script>
+<button id="mode">Theme</button>
 <a href="/#research">&larr; Rajab Shahzad / Research</a>
 <main>
 <h1>Home SOC Casebook</h1>
