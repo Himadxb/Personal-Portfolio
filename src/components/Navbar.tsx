@@ -116,7 +116,7 @@ export const Navbar = () => {
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              aria-controls="mobile-nav"
+              aria-controls={menuOpen ? "mobile-nav" : undefined}
               className={cn(
                 'p-3 rounded-lg transition-all duration-200',
                 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10'
@@ -131,7 +131,7 @@ export const Navbar = () => {
           {menuOpen && (
             <motion.nav
               id="mobile-nav"
-              aria-label="All sections"
+              aria-label="All portfolio sections"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
