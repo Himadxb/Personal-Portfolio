@@ -1,66 +1,42 @@
-﻿import { SectionReveal, SectionBadge } from './SectionReveal';
-import { ShieldCheck, Network, Search, Workflow, GraduationCap, Zap } from 'lucide-react';
-
-const roles = [
-  { icon: Search, title: 'Security / SOC Analyst', note: 'Monitoring, triage, vulnerability assessment' },
-  { icon: ShieldCheck, title: 'Junior Penetration Tester', note: 'Web and network testing with evidence-based reports' },
-  { icon: Network, title: 'Network & Systems Administrator', note: 'CCNA-level routing, switching, hardening' },
-  { icon: Workflow, title: 'DevSecOps / Security Engineer', note: 'Secure builds, automation, CI/CD' },
+﻿const roles = [
+  { title: 'Security / SOC Analyst', note: 'Monitoring, triage, vulnerability assessment' },
+  { title: 'Junior Penetration Tester', note: 'Web and network testing with evidence-based reports' },
+  { title: 'Network & Systems Administrator', note: 'CCNA-level routing, switching, hardening' },
+  { title: 'DevSecOps / Security Engineer', note: 'Secure builds, automation, CI/CD' },
 ];
 
 const later = [
-  {
-    icon: GraduationCap,
-    title: 'Masters in Cyber Security',
-    desc: 'Planning a postgraduate specialisation in threat intelligence, network defence and secure systems design.',
-  },
-  {
-    icon: Zap,
-    title: 'RevvFest UAE',
-    desc: 'Planning a flagship automotive event for students, enthusiasts, exhibitors and sponsors.',
-  },
+  { title: 'Masters in Cyber Security', desc: 'Planning a postgraduate specialisation in threat intelligence, network defence and secure systems design.' },
+  { title: 'RevvFest UAE', desc: 'Planning a flagship automotive event for students, enthusiasts, exhibitors and sponsors.' },
 ];
 
 export const FutureGoals = () => (
-  <section id="goals" className="py-20 px-4 md:px-8 bg-white dark:bg-[#0a0c0f]">
-    <div className="max-w-5xl mx-auto">
-      <SectionReveal>
-        <SectionBadge label="Seeking" />
-        <h2 className="section-heading text-gray-900 dark:text-white mb-3">What I'm looking for</h2>
-        <p className="text-gray-600 dark:text-gray-400 mb-10 max-w-2xl">
+  <section id="goals" aria-labelledby="goals-h" className="py-20 px-4 md:px-8">
+    <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.3fr] gap-x-16 gap-y-10">
+      <div>
+        <h2 id="goals-h" className="section-heading !mb-3">What I&rsquo;m looking for</h2>
+        <p className="text-ink-2 max-w-[52ch]">
           Graduate, junior and entry-level roles in IT and cybersecurity where I can test, harden and defend real systems.
           Open to full-time, internship and contract work.
         </p>
-      </SectionReveal>
-
-      <SectionReveal>
-        <ul className="grid sm:grid-cols-2 gap-4 mb-14">
-          {roles.map(({ icon: Icon, title, note }) => (
-            <li key={title} className="glass-card p-5 flex gap-4">
-              <Icon className="w-5 h-5 text-brand flex-shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white">{title}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{note}</p>
-              </div>
+        <h3 className="text-sm font-medium text-subtle mt-10 pb-3 border-b border-line">Longer term</h3>
+        <ul>
+          {later.map(({ title, desc }) => (
+            <li key={title} className="py-4 border-b border-line">
+              <p className="font-medium text-ink">{title}</p>
+              <p className="text-sm text-ink-2 mt-1">{desc}</p>
             </li>
           ))}
         </ul>
-      </SectionReveal>
-
-      <SectionReveal>
-        <p className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4">Longer term</p>
-        <div className="grid md:grid-cols-2 gap-4">
-          {later.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="flex gap-4 border-l-2 border-brand/50 pl-4 py-1">
-              <Icon className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <h3 className="font-semibold text-gray-900 dark:text-white">{title}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </SectionReveal>
+      </div>
+      <ul className="grid sm:grid-cols-2 gap-px bg-line border border-line rounded-md overflow-hidden self-start">
+        {roles.map(({ title, note }) => (
+          <li key={title} className="bg-surface p-5">
+            <h3 className="font-semibold text-ink">{title}</h3>
+            <p className="text-sm text-ink-2 mt-1">{note}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 );

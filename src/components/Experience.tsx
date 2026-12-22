@@ -1,4 +1,4 @@
-import { SectionReveal, SectionBadge } from './SectionReveal';
+﻿import { SectionReveal } from './SectionReveal';
 
 const roles = [
   {
@@ -63,25 +63,22 @@ const roles = [
 ];
 
 export const Experience = () => (
-  <section id="experience" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0d1014]">
+  <section id="experience" aria-labelledby="exp-h" className="py-24 px-4 md:px-8">
     <div className="max-w-6xl mx-auto">
       <SectionReveal>
-        <SectionBadge label="Experience" />
-        <h2 className="section-heading text-gray-900 dark:text-white mb-12">
-          Roles & Leadership
-        </h2>
+        <h2 id="exp-h" className="section-heading">Experience</h2>
       </SectionReveal>
 
       <div>
         {roles.map(({ role, org, period, bullets }) => (
           <article className="role" key={role}>
             <div>
-              <p className="text-brand font-semibold">{org}</p>
-              <p className="text-sm mt-2">{period}</p>
+              <p className="font-medium text-ink">{org}</p>
+              <p className="text-sm text-subtle mt-1">{period}</p>
             </div>
             <div>
-              <h3 className="text-xl font-semibold mb-3">{role}</h3>
-              <ul className="list-disc pl-5 space-y-2 marker:text-brand">
+              <h3 className="text-lg font-semibold text-ink mb-3">{role}</h3>
+              <ul className="list-disc pl-5 space-y-2 marker:text-subtle max-w-[68ch]">
                 {bullets.map(b => <li key={b}>{b}</li>)}
               </ul>
             </div>

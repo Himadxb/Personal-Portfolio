@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Sun, Moon, Menu, X } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
+import { useState, useEffect, useRef } from 'react';
+import { Sun, Moon, Monitor, Menu, X } from 'lucide-react';
+import { useTheme, type ThemeChoice } from '../context/ThemeContext';
 import { cn } from '../lib/utils';
 
 const NAV_LINKS = [
@@ -16,143 +15,183 @@ const NAV_LINKS = [
   { label: 'Leadership', href: '#volunteering' },
   { label: 'Contact', href: '#contact' },
 ];
-
+const PRIMARY = ['#experience', '#lab', '#research', '#projects', '#contact'];
 const SECTION_IDS = ['home', ...NAV_LINKS.map((l) => l.href.slice(1))];
 
+const THEMES: { value: ThemeChoice; label: string; Icon: typeof Sun }[] = [
+  { value: 'system', label: 'System', Icon: Monitor },
+  { value: 'light', label: 'Light', Icon: Sun },
+  { value: 'dark', label: 'Dark', Icon: Moon },
+];
+
+const ThemeSwitch = ({ className }: { className?: string }) => {
+  const { choice, setChoice } = useTheme();
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKey = (e: React.KeyboardEvent, i: number) => {
+    const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const next = (i + d + THEMES.length) % THEMES.length;
+    setChoice(THEMES[next].value);
+    refs.current[next]?.focus();
+  };
+  return (
+    <div role="radiogroup" aria-label="Colour theme" className={cn('inline-flex items-center rounded-md border border-line p-0.5 bg-surface', className)}>
+      {THEMES.map(({ value, label, Icon }, i) => {
+        const on = choice === value;
+        return (
+          <button
+            key={value}
+            ref={(el) => { refs.current[i] = el; }}
+            role="radio"
+            aria-checked={on}
+            tabIndex={on ? 0 : -1}
+            title={`${label} theme`}
+            onClick={() => setChoice(value)}
+            onKeyDown={(e) => onKey(e, i)}
+            className={cn(
+              'inline-flex items-center justify-center w-9 h-9 rounded-[5px] transition-colors',
+              on ? 'bg-sunken text-ink' : 'text-subtle hover:text-ink'
+            )}
+          >
+            <Icon className="w-4 h-4" aria-hidden="true" />
+            <span className="sr-only">{label} theme</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+};
+
 export const Navbar = () => {
-  const { theme, toggleTheme } = useTheme();
   const [active, setActive] = useState('#home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    let raf = 0;
     const onScroll = () => {
-      // Highlight the last section whose top has passed under the nav bar.
-      let current = 'home';
-      for (const id of SECTION_IDS) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 120) current = id;
-      }
-      setActive(`#${current}`);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        let current = 'home';
+        for (const id of SECTION_IDS) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 120) current = id;
+        }
+        setActive(`#${current}`);
+        setScrolled(window.scrollY > 8);
+      });
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setMenuOpen(false); menuBtn.current?.focus(); }
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  const handleNavClick = (href: string) => {
+  const go = (e: React.MouseEvent, href: string) => {
+    e.preventDefault();
     setActive(href);
     setMenuOpen(false);
+    const el = document.querySelector<HTMLElement>(href);
+    if (!el) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelector(href)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', href === '#home' ? location.pathname : href);
   };
-
-  const linkCls = (href: string) =>
-    active === href
-      ? 'text-brand bg-brand/10 dark:bg-brand/20'
-      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5';
 
   return (
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand focus:text-onbrand"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-brand focus:text-onbrand"
       >
         Skip to content
       </a>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-          'glass-nav'
+          'fixed top-0 left-0 right-0 z-50 bg-canvas/90 backdrop-blur border-b transition-colors',
+          scrolled || menuOpen ? 'border-line' : 'border-transparent'
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16">
-          <button
-            onClick={() => handleNavClick('#home')}
-            aria-label="Back to top"
-            className={cn(
-              'font-serif font-semibold text-xl tracking-tight hover:opacity-80 transition-opacity',
-              'text-brand'
-            )}
-          >
+        <div className="max-w-6xl mx-auto px-4 md:px-8 flex items-center justify-between gap-4 h-16">
+          <a href="#home" onClick={(e) => go(e, '#home')} className="font-semibold text-[15px] text-ink tracking-tight">
             Rajab Shahzad
-          </button>
+          </a>
 
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-0.5">
-            {NAV_LINKS.filter(l => ["#experience", "#lab", "#research", "#projects", "#contact"].includes(l.href)).map(({ label, href }) => (
-              <button
-                key={href}
-                onClick={() => handleNavClick(href)}
-                aria-current={active === href ? 'true' : undefined}
-                className={cn(
-                  'px-2.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200',
-                  linkCls(href)
-                )}
-              >
-                {label}
-              </button>
-            ))}
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-6">
+              {NAV_LINKS.filter((l) => PRIMARY.includes(l.href)).map(({ label, href }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    onClick={(e) => go(e, href)}
+                    aria-current={active === href ? 'location' : undefined}
+                    className={cn(
+                      'relative py-5 text-sm transition-colors',
+                      active === href ? 'text-ink font-medium after:absolute after:left-0 after:right-0 after:bottom-3 after:h-[2px] after:bg-brand' : 'text-ink-2 hover:text-ink'
+                    )}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </nav>
 
           <div className="flex items-center gap-2">
+            <ThemeSwitch className="hidden sm:inline-flex" />
             <button
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              className={cn(
-                'p-3 rounded-lg transition-all duration-200',
-                'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10'
-              )}
-            >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
-            <button
+              ref={menuBtn}
               onClick={() => setMenuOpen((v) => !v)}
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              aria-controls={menuOpen ? "mobile-nav" : undefined}
-              className={cn(
-                'p-3 rounded-lg transition-all duration-200',
-                'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10'
-              )}
+              aria-controls="site-menu"
+              className="inline-flex items-center gap-2 h-10 px-3 rounded-md border border-line bg-surface text-sm text-ink hover:border-ink-2 transition-colors"
             >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {menuOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
+              <span>{menuOpen ? 'Close' : 'Sections'}</span>
             </button>
           </div>
         </div>
 
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.nav
-              id="mobile-nav"
-              aria-label="All portfolio sections"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="glass-nav border-t border-gray-200/60 dark:border-white/10 overflow-hidden"
-            >
-              <div className="max-w-3xl mx-auto max-h-[75dvh] overflow-y-auto px-4 py-3 grid grid-cols-2 gap-1">
-                {NAV_LINKS.map(({ label, href }) => (
-                  <button
-                    key={href}
-                    onClick={() => handleNavClick(href)}
-                    aria-current={active === href ? 'true' : undefined}
-                    className={cn('w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200', linkCls(href))}
+        <nav
+          id="site-menu"
+          aria-label="All sections"
+          hidden={!menuOpen}
+          className="border-t border-line bg-canvas"
+        >
+          <div className="max-w-6xl mx-auto px-4 md:px-8 py-4 max-h-[75dvh] overflow-y-auto">
+            <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6">
+              {NAV_LINKS.map(({ label, href }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    onClick={(e) => go(e, href)}
+                    aria-current={active === href ? 'location' : undefined}
+                    className={cn(
+                      'flex items-center min-h-[44px] text-[15px] border-b border-line',
+                      active === href ? 'text-brand font-medium' : 'text-ink-2 hover:text-ink'
+                    )}
                   >
                     {label}
-                  </button>
-                ))}
-              </div>
-            </motion.nav>
-          )}
-        </AnimatePresence>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="sm:hidden mt-4 flex items-center justify-between">
+              <span className="text-sm text-subtle">Theme</span>
+              <ThemeSwitch />
+            </div>
+          </div>
+        </nav>
       </header>
     </>
   );

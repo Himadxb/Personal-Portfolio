@@ -1,5 +1,4 @@
-import { SectionReveal, SectionBadge } from './SectionReveal';
-import { ExternalLink } from 'lucide-react';
+﻿import { ExternalLink, ArrowRight, ChevronDown } from 'lucide-react';
 
 const CASEBOOK = '/casebook.html';
 
@@ -90,60 +89,75 @@ const articles: Article[] = [
   },
 ];
 
-const linkCls = 'inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand-light transition-colors';
+const ArticleLink = ({ href, label }: { href: string; label: string }) => {
+  const external = href.startsWith('http');
+  return (
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+    >
+      {label}
+      {external ? <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" /> : <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />}
+      {external && <span className="sr-only">(opens in a new tab)</span>}
+    </a>
+  );
+};
 
 export const Research = () => (
-  <section id="research" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0d1014]">
-    <div className="max-w-4xl mx-auto">
-      <SectionReveal>
-        <SectionBadge label="Research" />
-        <h2 className="section-heading text-gray-900 dark:text-white mb-4">Security Research Notes</h2>
-        <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-12 max-w-2xl">
+  <section id="research" aria-labelledby="research-h" className="py-24 px-4 md:px-8">
+    <div className="max-w-6xl mx-auto">
+      <div className="max-w-[68ch]">
+        <h2 id="research-h" className="section-heading !mb-3">Security research notes</h2>
+        <p className="text-ink-2 leading-relaxed mb-12">
           Two write-ups from my home SOC lab. Both come from a personal lab, report measurement limits, and are not
           claims of live monitoring or a cloud deployment.{' '}
-          <a href={CASEBOOK} target="_blank" rel="noopener noreferrer" className={linkCls}>
-            Open the casebook <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+          <a href={CASEBOOK} className="text-brand font-medium hover:underline">Open the casebook</a>
         </p>
-      </SectionReveal>
+      </div>
 
-      <div className="flex flex-col gap-8">
+      <div className="border-t border-line">
         {articles.map((a) => (
-          <SectionReveal key={a.id}>
-            <article
-              id={a.id}
-              aria-labelledby={`${a.id}-title`}
-              className="scroll-mt-24 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0a0c0f] p-6 md:p-8"
-            >
-              <p className="text-xs font-mono uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2">{a.meta}</p>
-              <h3 id={`${a.id}-title`} className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
+          <article
+            key={a.id}
+            id={a.id}
+            aria-labelledby={`${a.id}-title`}
+            className="scroll-mt-24 py-10 border-b border-line grid lg:grid-cols-[14rem_1fr] gap-x-12 gap-y-3"
+          >
+            <p className="text-sm text-subtle lg:pt-1.5">{a.meta}</p>
+            <div className="max-w-[68ch]">
+              <h3 id={`${a.id}-title`} className="text-2xl font-semibold text-ink tracking-tight">
                 {a.title}
               </h3>
-              <p className="text-xs text-gray-400 dark:text-gray-500 mb-5">By Rajab Shahzad</p>
-              <p className="text-base text-gray-800 dark:text-gray-200 leading-relaxed mb-6">{a.lead}</p>
-              {a.sections.map((s) => (
-                <div key={s.heading} className="mb-5">
-                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{s.heading}</h4>
-                  {s.paras.map((p) => (
-                    <p key={p.slice(0, 30)} className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-3">
-                      {p}
-                    </p>
+              <p className="text-sm text-subtle mt-1 mb-5">By Rajab Shahzad</p>
+              <p className="text-[1.075rem] text-ink leading-relaxed">{a.lead}</p>
+
+              <details className="group mt-5">
+                <summary className="btn cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  <span className="group-open:hidden">Read the full note</span>
+                  <span className="hidden group-open:inline">Collapse the note</span>
+                  <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <div className="mt-6">
+                  {a.sections.map((s) => (
+                    <div key={s.heading} className="mb-6">
+                      <h4 className="text-lg font-semibold text-ink mb-2">{s.heading}</h4>
+                      {s.paras.map((p) => (
+                        <p key={p.slice(0, 30)} className="text-ink-2 leading-[1.75] mb-3">
+                          {p}
+                        </p>
+                      ))}
+                    </div>
                   ))}
                 </div>
-              ))}
-              <div className="flex flex-wrap gap-x-5 gap-y-2 mt-6">
-                {a.links.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
-                    {l.label}
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                ))}
+              </details>
+
+              <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6">
+                {a.links.map((l) => <ArticleLink key={l.href} {...l} />)}
               </div>
-              <p className="text-xs italic text-gray-500 dark:text-gray-500 mt-5 pt-4 border-t border-gray-200 dark:border-white/10">
-                {a.disclosure}
-              </p>
-            </article>
-          </SectionReveal>
+              <p className="text-sm text-subtle mt-5">{a.disclosure}</p>
+            </div>
+          </article>
         ))}
       </div>
     </div>

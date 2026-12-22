@@ -1,8 +1,6 @@
-import { useState, useRef } from 'react';
+﻿import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SectionReveal, SectionBadge } from './SectionReveal';
-import { TiltedCard } from './TiltedCard';
-import { ImageIcon, VideoIcon, CalendarDays, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ImageIcon, VideoIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 
 type MediaItem =
   | { type: 'image'; src: string }
@@ -15,22 +13,22 @@ const buildMedia = (folder: string, images: string[], videos: string[]): MediaIt
 
 // Fallback card for events without media assets yet.
 const EmptyPlaceholder = ({ folder }: { folder: string }) => (
-  <div className="aspect-[4/3] rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700
-                  bg-gradient-to-br from-gray-100 to-gray-200/60 dark:from-gray-800/60 dark:to-gray-900/60
+  <div className="aspect-[4/3] rounded-xl border-2 border-dashed border-line
+                  bg-gradient-to-br from-gray-100 to-gray-200/60
                   flex flex-col items-center justify-center gap-3 group/empty
                   hover:border-brand/40 transition-colors duration-300">
     <div className="flex gap-2">
-      <div className="p-2 rounded-lg bg-gray-200/60 dark:bg-white/5 border border-dashed border-gray-300 dark:border-gray-700">
-        <ImageIcon className="w-6 h-6 text-gray-400 dark:text-gray-600" />
+      <div className="p-2 rounded-lg bg-sunken border border-dashed border-line">
+        <ImageIcon className="w-6 h-6 text-subtle" />
       </div>
-      <div className="p-2 rounded-lg bg-gray-200/60 dark:bg-white/5 border border-dashed border-gray-300 dark:border-gray-700">
-        <VideoIcon className="w-6 h-6 text-gray-400 dark:text-gray-600" />
+      <div className="p-2 rounded-lg bg-sunken border border-dashed border-line">
+        <VideoIcon className="w-6 h-6 text-subtle" />
       </div>
     </div>
-    <span className="text-[10px] font-mono tracking-widest uppercase text-gray-400 dark:text-gray-600 text-center px-4">
+    <span className="text-[10px] font-mono tracking-widest uppercase text-subtle text-center px-4">
       Coming Soon
     </span>
-    <span className="text-[9px] font-mono text-gray-300 dark:text-gray-700">
+    <span className="sr-only">
       /public/events/{folder}/
     </span>
   </div>
@@ -39,9 +37,10 @@ const EmptyPlaceholder = ({ folder }: { folder: string }) => (
 interface CarouselProps {
   media: MediaItem[];
   folder: string;
+  title: string;
 }
 
-const Carousel = ({ media, folder }: CarouselProps) => {
+const Carousel = ({ media, folder, title }: CarouselProps) => {
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const total = media.length;
@@ -64,7 +63,14 @@ const Carousel = ({ media, folder }: CarouselProps) => {
   const vidCount = media.filter((m) => m.type === 'video').length;
 
   return (
-    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-black group/gallery select-none">
+    <div
+      role="group"
+      aria-roledescription="carousel"
+      aria-label={`${title} photos and videos`}
+      tabIndex={total > 1 ? 0 : undefined}
+      onKeyDown={(e) => { if (total < 2) return; if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }}
+      className="relative aspect-[4/3] rounded-md overflow-hidden bg-black group/gallery select-none"
+    >
       <AnimatePresence mode="wait" initial={false} custom={direction}>
         <motion.div
           key={current}
@@ -83,7 +89,7 @@ const Carousel = ({ media, folder }: CarouselProps) => {
           {isImg ? (
             <img
               src={item.src}
-              alt={`Photo ${current + 1}`}
+              alt={`${title}, photo ${current + 1} of ${total}`}
               className={`w-full h-full ${shouldContainImage ? 'object-contain bg-black' : 'object-cover'}`}
               loading="lazy"
               decoding="async"
@@ -113,30 +119,28 @@ const Carousel = ({ media, folder }: CarouselProps) => {
         </motion.div>
       </AnimatePresence>
 
-      <div className="absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-black/50 to-transparent pointer-events-none" />
-      <div className="absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-black/50 to-transparent pointer-events-none" />
+
+
 
       {total > 1 && (
         <>
           <button
             onClick={() => go(-1)}
-            aria-label="Previous"
+            aria-label="Previous item"
             className="absolute left-2 top-1/2 -translate-y-1/2 z-10
                        w-9 h-9 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-sm
                        flex items-center justify-center text-white
-                       opacity-0 group-hover/gallery:opacity-100
-                       transition-all duration-200 hover:scale-110"
+                       sm:opacity-0 sm:group-hover/gallery:opacity-100 sm:group-focus-within/gallery:opacity-100 transition-opacity duration-200"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={() => go(1)}
-            aria-label="Next"
+            aria-label="Next item"
             className="absolute right-2 top-1/2 -translate-y-1/2 z-10
                        w-9 h-9 rounded-full bg-black/60 hover:bg-black/90 backdrop-blur-sm
                        flex items-center justify-center text-white
-                       opacity-0 group-hover/gallery:opacity-100
-                       transition-all duration-200 hover:scale-110"
+                       sm:opacity-0 sm:group-hover/gallery:opacity-100 sm:group-focus-within/gallery:opacity-100 transition-opacity duration-200"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -175,11 +179,12 @@ const Carousel = ({ media, folder }: CarouselProps) => {
                 key={i}
                 onClick={() => { setDirection(i > current ? 1 : -1); videoRef.current?.pause(); setCurrent(i); }}
                 aria-label={`Go to item ${i + 1}`}
-                className={`rounded-full transition-all duration-200 ${
+                aria-current={i === current ? 'true' : undefined}
+                className={`rounded-full transition-all duration-200 relative before:absolute before:-inset-2 before:content-[''] ${
                   i === current
                     ? 'w-5 h-1.5 bg-white'
                     : m.type === 'video'
-                    ? 'w-1.5 h-1.5 bg-brand/70 hover:bg-brand'
+                    ? 'w-1.5 h-1.5 bg-white/70 hover:bg-white'
                     : 'w-1.5 h-1.5 bg-white/50 hover:bg-white/80'
                 }`}
               />
@@ -379,69 +384,35 @@ const events = [
 ];
 
 export const Events = () => (
-  <section id="events" className="py-24 px-4 md:px-8 bg-gray-50 dark:bg-[#0d1014]">
+  <section id="events" aria-labelledby="events-h" className="py-24 px-4 md:px-8">
     <div className="max-w-6xl mx-auto">
-      <SectionReveal>
-        <SectionBadge label="Events & Leadership" />
-        <h2 className="section-heading text-gray-900 dark:text-white mb-4">
-          Community and Culture
-        </h2>
-        <p className="text-gray-500 dark:text-gray-400 mb-12 max-w-xl">
-          A track record of executing memorable experiences, from international motorsport events
-          to campus-wide community gatherings.
-        </p>
-      </SectionReveal>
+      <h2 id="events-h" className="section-heading !mb-3">Events and community</h2>
+      <p className="text-ink-2 mb-12 max-w-[62ch]">
+        A track record of executing memorable experiences, from international motorsport events
+        to campus-wide community gatherings.
+      </p>
 
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid md:grid-cols-2 gap-x-10 gap-y-14">
         {events.map(({ title, date, venue, desc, folder, images, videos, credits, upcoming }) => {
           const media = buildMedia(folder, images, videos);
           const eventCredits = credits ?? [];
           return (
-            <TiltedCard
-              key={title}
-              className={`overflow-hidden flex flex-col ${upcoming ? 'ring-2 ring-accent/30 dark:ring-accent/40' : ''}`}
-            >
-              <div className="p-4 pb-0">
-                <Carousel media={media} folder={folder} />
-              </div>
-
-              <div className="p-6 flex flex-col gap-3 flex-1">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white leading-snug flex-1 min-w-0">
-                    {title}
-                  </h3>
-                  {upcoming && (
-                    <span className="flex-shrink-0 flex items-center gap-1 px-2 py-0.5 rounded-full
-                                     text-[10px] font-mono font-medium tracking-widest uppercase
-                                     bg-accent/10 text-accent border border-accent/20">
-                      <Star className="w-2.5 h-2.5" />
-                      Upcoming
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-3 text-xs text-gray-400 dark:text-gray-500">
-                  <span className="flex items-center gap-1.5">
-                    <CalendarDays className="w-3.5 h-3.5" />
-                    {date}
-                  </span>
-                  <span className="w-px h-3 bg-gray-200 dark:bg-gray-700" />
-                  <span>{venue}</span>
-                </div>
-
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed flex-1">{desc}</p>
+            <article key={title} aria-labelledby={`ev-${folder}`} className="flex flex-col">
+              <Carousel media={media} folder={folder} title={title} />
+              <div className="pt-5 flex flex-col gap-2 flex-1">
+                <p className="text-sm text-subtle">
+                  {date} · {venue}
+                  {upcoming && <span className="ml-2 inline-block px-1.5 py-px rounded border border-brand/40 text-brand text-xs font-medium align-middle">Upcoming</span>}
+                </p>
+                <h3 id={`ev-${folder}`} className="text-lg font-semibold text-ink leading-snug">{title}</h3>
+                <p className="text-ink-2 leading-relaxed">{desc}</p>
                 {eventCredits.length > 0 && (
-                  <p className="text-xs text-gray-400 dark:text-gray-500">
-                    Photo credits:{' '}
+                  <p className="text-sm text-subtle">
+                    Photos by{' '}
                     {eventCredits.map((credit, idx) => (
                       <span key={credit.href}>
                         {idx > 0 ? ', ' : ''}
-                        <a
-                          href={credit.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-dotted hover:text-brand transition-colors"
-                        >
+                        <a href={credit.href} target="_blank" rel="noopener noreferrer" className="underline decoration-line hover:text-ink">
                           @{credit.name}
                         </a>
                       </span>
@@ -449,7 +420,7 @@ export const Events = () => (
                   </p>
                 )}
               </div>
-            </TiltedCard>
+            </article>
           );
         })}
       </div>

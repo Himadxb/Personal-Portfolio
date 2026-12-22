@@ -1,4 +1,4 @@
-﻿import { SectionReveal, SectionBadge } from './SectionReveal';
+﻿import { SectionReveal } from './SectionReveal';
 
 const skills: { label: string; items: string[] }[] = [
   {
@@ -24,21 +24,20 @@ const skills: { label: string; items: string[] }[] = [
 ];
 
 export const Skills = () => (
-  <section id="skills" className="py-20 px-4 md:px-8 bg-gray-50 dark:bg-[#0d1014]">
-    <div className="max-w-5xl mx-auto">
+  <section id="skills" aria-labelledby="skills-h" className="py-20 px-4 md:px-8">
+    <div className="max-w-6xl mx-auto">
       <SectionReveal>
-        <SectionBadge label="Skills" />
-        <h2 className="section-heading text-gray-900 dark:text-white mb-10">Skills</h2>
+        <h2 id="skills-h" className="section-heading">Skills and tools</h2>
       </SectionReveal>
 
       <SectionReveal>
-        <dl className="divide-y divide-gray-200 dark:divide-white/10 border-y border-gray-200 dark:border-white/10">
+        <dl className="divide-y divide-line border-y border-line">
           {skills.map(({ label, items }) => (
             <div key={label} className="grid sm:grid-cols-[11rem_1fr] gap-2 sm:gap-6 py-4">
-              <dt className="text-xs font-mono uppercase tracking-widest text-gray-500 dark:text-gray-400 pt-1.5">{label}</dt>
+              <dt className="text-sm font-medium text-ink pt-0.5">{label}</dt>
               <dd className="flex flex-wrap gap-2">
                 {items.map((s) => (
-                  <span key={s} className="skill-pill border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300">
+                  <span key={s} className="skill-pill">
                     {s}
                   </span>
                 ))}

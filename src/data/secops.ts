@@ -1,4 +1,4 @@
-// Lab dataset for the Security Operations dashboard.
+﻿// Lab dataset for the Security Operations dashboard.
 // Every target here is a fictional sandbox (acme.lab, 10.10.x.x). The workflow and the kinds of
 // issues mirror real audit and hardening work, but no client systems or data are shown.
 
@@ -212,34 +212,34 @@ HTTP/1.1 200 OK
 export const severityMeta: Record<Severity, { label: string; dot: string; pill: string; bar: string }> = {
   critical: {
     label: 'Critical',
-    dot: 'bg-red-500',
-    pill: 'bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30',
-    bar: '#ef4444',
+    dot: 'bg-[#c0392b]',
+    pill: 'bg-bad/10 text-bad border-bad/30',
+    bar: '#c0392b',
   },
   high: {
     label: 'High',
-    dot: 'bg-orange-500',
-    pill: 'bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/30',
-    bar: '#f97316',
+    dot: 'bg-[#d0712a]',
+    pill: 'bg-warn/10 text-warn border-warn/30',
+    bar: '#d0712a',
   },
   medium: {
     label: 'Medium',
-    dot: 'bg-amber-400',
-    pill: 'bg-amber-400/15 text-amber-600 dark:text-amber-300 border-amber-400/30',
-    bar: '#fbbf24',
+    dot: 'bg-[#c9a227]',
+    pill: 'bg-sunken text-ink-2 border-line',
+    bar: '#c9a227',
   },
   low: {
     label: 'Low',
-    dot: 'bg-sky-400',
-    pill: 'bg-sky-400/15 text-sky-600 dark:text-sky-300 border-sky-400/30',
-    bar: '#38bdf8',
+    dot: 'bg-[#5b8fb9]',
+    pill: 'bg-info/10 text-info border-info/30',
+    bar: '#5b8fb9',
   },
 };
 
 export const statusMeta: Record<FindingStatus, { label: string; cls: string }> = {
-  verified: { label: 'Fixed + retested', cls: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/30' },
-  remediated: { label: 'Fixed', cls: 'text-teal-600 dark:text-teal-300 bg-teal-500/10 border-teal-500/30' },
-  accepted: { label: 'Risk accepted', cls: 'text-gray-600 dark:text-gray-300 bg-gray-500/10 border-gray-500/30' },
+  verified: { label: 'Fixed + retested', cls: 'text-ok bg-ok/10 border-ok/30' },
+  remediated: { label: 'Fixed', cls: 'text-info bg-info/10 border-info/30' },
+  accepted: { label: 'Risk accepted', cls: 'text-ink-2 bg-sunken border-line' },
 };
 
 // Attack path graph: what was learned, how it chained, and what closed it.
@@ -262,19 +262,19 @@ export interface GraphEdge {
 }
 
 export const nodeMeta: Record<NodeKind, { label: string; color: string }> = {
-  start: { label: 'Scope', color: '#94a3b8' },
-  recon: { label: 'Recon', color: '#3ddc97' },
-  fact: { label: 'Fact', color: '#f59e0b' },
-  finding: { label: 'Finding', color: '#ef4444' },
-  proof: { label: 'Proof', color: '#a855f7' },
-  fix: { label: 'Fix', color: '#10b981' },
+  start: { label: 'Scope', color: '#8a929c' },
+  recon: { label: 'Recon', color: '#5b8fb9' },
+  fact: { label: 'Fact', color: '#b08a3e' },
+  finding: { label: 'Finding', color: '#c0392b' },
+  proof: { label: 'Proof', color: '#7a6aa8' },
+  fix: { label: 'Fix', color: '#3f8f63' },
 };
 
 export const edgeMeta: Record<GraphEdge['type'], string> = {
-  spawns: '#3ddc97',
-  yields: '#f59e0b',
-  proves: '#ef4444',
-  closes: '#10b981',
+  spawns: '#5b8fb9',
+  yields: '#b08a3e',
+  proves: '#c0392b',
+  closes: '#3f8f63',
 };
 
 export const graphNodes: GraphNode[] = [
