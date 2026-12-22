@@ -16,7 +16,7 @@ export const Hero = () => (
         </p>
         <div className="actions">
           <a className="btn btn-primary" href="#experience">View experience <ArrowRight size={16} aria-hidden="true" /></a>
-          <a className="btn" href="#lab">Open the Security Lab</a>
+          <a className="btn" href="https://rajab-soc.vercel.app/" target="_blank" rel="noopener noreferrer">Security portfolio<span className="sr-only"> (opens in a new tab)</span></a>
           <a className="btn" href="https://www.linkedin.com/in/rajab-shahzad/" target="_blank" rel="noopener noreferrer">
             LinkedIn <ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span>
           </a>

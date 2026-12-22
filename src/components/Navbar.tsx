@@ -14,9 +14,12 @@ const NAV_LINKS = [
   { label: 'Education', href: '#education' },
   { label: 'Leadership', href: '#volunteering' },
   { label: 'Contact', href: '#contact' },
+  { label: 'Security portfolio', href: 'https://rajab-soc.vercel.app/' },
 ];
-const PRIMARY = ['#experience', '#lab', '#research', '#projects', '#contact'];
-const SECTION_IDS = ['home', ...NAV_LINKS.map((l) => l.href.slice(1))];
+const PRIMARY = ['#experience', '#research', '#projects', '#contact', 'https://rajab-soc.vercel.app/'];
+const isExt = (href: string) => href.startsWith('http');
+const extProps = { target: '_blank', rel: 'noopener noreferrer' } as const;
+const SECTION_IDS = ['home', ...NAV_LINKS.filter((l) => !isExt(l.href)).map((l) => l.href.slice(1))];
 
 const THEMES: { value: ThemeChoice; label: string; Icon: typeof Sun }[] = [
   { value: 'system', label: 'System', Icon: Monitor },
@@ -133,14 +136,14 @@ export const Navbar = () => {
                 <li key={href}>
                   <a
                     href={href}
-                    onClick={(e) => go(e, href)}
+                    {...(isExt(href) ? extProps : { onClick: (e: React.MouseEvent) => go(e, href) })}
                     aria-current={active === href ? 'location' : undefined}
                     className={cn(
                       'relative py-5 text-sm transition-colors',
                       active === href ? 'text-ink font-medium after:absolute after:left-0 after:right-0 after:bottom-3 after:h-[2px] after:bg-brand' : 'text-ink-2 hover:text-ink'
                     )}
                   >
-                    {label}
+                    {label}{isExt(href) && <span className="sr-only"> (opens in a new tab)</span>}
                   </a>
                 </li>
               ))}
@@ -174,14 +177,14 @@ export const Navbar = () => {
                 <li key={href}>
                   <a
                     href={href}
-                    onClick={(e) => go(e, href)}
+                    {...(isExt(href) ? extProps : { onClick: (e: React.MouseEvent) => go(e, href) })}
                     aria-current={active === href ? 'location' : undefined}
                     className={cn(
                       'flex items-center min-h-[44px] text-[15px] border-b border-line',
                       active === href ? 'text-brand font-medium' : 'text-ink-2 hover:text-ink'
                     )}
                   >
-                    {label}
+                    {label}{isExt(href) && <span className="sr-only"> (opens in a new tab)</span>}
                   </a>
                 </li>
               ))}

@@ -1,5 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/casebook.html", "destination": "https://rajab-soc.vercel.app/", "permanent": false },
+    { "source": "/casebook", "destination": "https://rajab-soc.vercel.app/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

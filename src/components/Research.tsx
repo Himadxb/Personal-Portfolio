@@ -1,6 +1,6 @@
-﻿import { ExternalLink, ArrowRight, ChevronDown } from 'lucide-react';
+import { ExternalLink, ArrowRight, ChevronDown } from 'lucide-react';
 
-const CASEBOOK = '/casebook.html';
+const CASEBOOK = 'https://rajab-soc.vercel.app/';
 
 interface Article {
   id: string;
@@ -9,7 +9,6 @@ interface Article {
   lead: string;
   sections: { heading: string; paras: string[] }[];
   links: { href: string; label: string }[];
-  disclosure: string;
 }
 
 const articles: Article[] = [
@@ -44,13 +43,12 @@ const articles: Article[] = [
       },
     ],
     links: [
-      { href: `${CASEBOOK}#cases`, label: 'Explore the casebook' },
+      { href: CASEBOOK, label: 'Open the security portfolio' },
       {
         href: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart',
         label: 'Microsoft guidance on event 41',
       },
     ],
-    disclosure: 'AI-assisted analysis and writing. Measurements come from a personal lab.',
   },
   {
     id: 'log-classifier',
@@ -82,10 +80,9 @@ const articles: Article[] = [
       },
     ],
     links: [
-      { href: `${CASEBOOK}#research`, label: 'Compare both splits' },
+      { href: CASEBOOK, label: 'See both splits in the security portfolio' },
       { href: 'https://github.com/logpai/loghub/tree/master/Apache', label: 'Loghub Apache dataset' },
     ],
-    disclosure: 'AI-assisted research and writing. The results apply only to this sample and these two splits.',
   },
 ];
 
@@ -112,7 +109,7 @@ export const Research = () => (
         <p className="text-ink-2 leading-relaxed mb-12">
           Two write-ups from my home SOC lab. Both come from a personal lab, report measurement limits, and are not
           claims of live monitoring or a cloud deployment.{' '}
-          <a href={CASEBOOK} className="text-brand font-medium hover:underline">Open the casebook</a>
+          <a href={CASEBOOK} target="_blank" rel="noopener noreferrer" className="text-brand font-medium hover:underline">Open the security portfolio<span className="sr-only"> (opens in a new tab)</span></a>
         </p>
       </div>
 
@@ -155,7 +152,6 @@ export const Research = () => (
               <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6">
                 {a.links.map((l) => <ArticleLink key={l.href} {...l} />)}
               </div>
-              <p className="text-sm text-subtle mt-5">{a.disclosure}</p>
             </div>
           </article>
         ))}

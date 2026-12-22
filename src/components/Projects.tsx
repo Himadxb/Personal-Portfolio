@@ -1,4 +1,4 @@
-﻿import type { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { LayoutGrid, Code2, FileText, ExternalLink, GitBranch, ShieldCheck, Bug, Gamepad2, Music } from 'lucide-react';
 
 // Embedded demo video card.
@@ -67,7 +67,7 @@ const projects: Project[] = [
     desc: 'A casebook from my personal SOC lab: aggregated real Windows event data (14 days, 173 records), a controlled Wazuh test on a normalized JSON fixture, and independent Apache log research. It reports measurement limits and makes no claim of live monitoring or a cloud deployment.',
     tech: ['Windows Event Logs', 'Wazuh', 'Detection', 'Python'],
     links: [
-      { href: '/casebook.html', label: 'Open the casebook' },
+      { href: 'https://rajab-soc.vercel.app/', label: 'Open the security portfolio' },
       { href: '#research', label: 'Read the research notes' },
     ],
   },
